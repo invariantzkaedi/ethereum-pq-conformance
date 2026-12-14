@@ -1,0 +1,77 @@
+name: Ethereum PQ Cleanroom Conformance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-cleanroom:
+    name: Linux x86_64 Cleanroom (GCC + Clang + Ed25519, No ZCC)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install GCC, Clang, and Ed25519 cryptography
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc clang
+          python3 -m pip install --no-cache-dir cryptography==46.0.5
+
+      - name: Run mandatory cleanroom verification
+        run: |
+          python3 -O -B verifier/verify_cleanroom.py --require-c-compiler --compilers gcc,clang --require-ed25519
+
+      - name: Run fail-closed negative verifier tests
+        run: |
+          python3 -O -B tests/test_verify_cleanroom_fail_closed.py
+
+  windows-cleanroom:
+    name: Windows x86_64 Cleanroom (Standard C99 + Ed25519, No ZCC)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ed25519 cryptography
+        run: python -m pip install --no-cache-dir cryptography==46.0.5
+
+      - name: Verify C99 compiler availability and run mandatory cleanroom check
+        shell: pwsh
+        run: |
+          python -O -B verifier/verify_cleanroom.py --require-c-compiler --require-ed25519
+
+      - name: Run fail-closed negative verifier tests
+        shell: pwsh
+        run: |
+          python -O -B tests/test_verify_cleanroom_fail_closed.py
+
+  hygiene-and-manifest:
+    name: Release Hygiene, Action Pinning & SPDX Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository release hygiene scan
+        run: |
+          python3 -O -B scripts/audit_release_hygiene.py

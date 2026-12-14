@@ -1,0 +1,50 @@
+{
+  "schema": "ethereum-pq-conformance.zcc_qualification.v2",
+  "executed_at_utc": "2026-12-14T06:36:54Z",
+  "optional_lane_note": "ZCC is an optional portability target verified against established GCC/Clang reference compilers; standard cleanroom CI does not depend on ZCC.",
+  "sources": {
+    "eip8483_conformance.c": {
+      "bytes": 15476,
+      "sha256": "d1e19f7acbaec763ca321899aba08de47e5aa21c35a81a5f85f0e2021ea9a121"
+    },
+    "eip8483_pinned_vectors.h": {
+      "bytes": 45474,
+      "sha256": "8481bf618042e08e05af3c3ec78eb77bd8942537736b497feb6df1eaac4aceba"
+    }
+  },
+  "zcc_binary_sha256": "26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246",
+  "targets": {
+    "gcc_reference": {
+      "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "platform": "WSL2 Linux x86_64",
+      "binary_sha256": "71fb2e73c08aac2ca9acb82b90b3d5faf9956b2f57dca3333cbe26dd68b6c5b0",
+      "exit_code": 0,
+      "raw_stdout": "{\"mask\":511,\"expected_mask\":511,\"pass\":true,\"validator_addr\":\"0x00009057c3716d5de8f80c9222b4a07950008483\",\"builder_addr\":\"0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483\",\"suite_digest\":\"0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152\"}",
+      "matches_expected": true
+    },
+    "clang_reference": {
+      "version": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "platform": "WSL2 Linux x86_64",
+      "binary_sha256": "935d016ecf73ca407a4b4f11dba073a2843c5286606d513ee64fc74ae1d5745d",
+      "exit_code": 0,
+      "raw_stdout": "{\"mask\":511,\"expected_mask\":511,\"pass\":true,\"validator_addr\":\"0x00009057c3716d5de8f80c9222b4a07950008483\",\"builder_addr\":\"0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483\",\"suite_digest\":\"0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152\"}",
+      "matches_expected": true
+    },
+    "zcc_win64_native": {
+      "platform": "Windows x86_64 (PE32+)",
+      "binary_sha256": "b2910d97f8c6737ab22f4d9e903acefee5b682aecee630f0269c85e7ff342e21",
+      "exit_code": 0,
+      "raw_stdout": "{\"mask\":511,\"expected_mask\":511,\"pass\":true,\"validator_addr\":\"0x00009057c3716d5de8f80c9222b4a07950008483\",\"builder_addr\":\"0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483\",\"suite_digest\":\"0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152\"}",
+      "matches_expected": true
+    },
+    "zcc_wasm32_node": {
+      "platform": "Node.js v26.13.1 WebAssembly (wasm32)",
+      "binary_sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
+      "exit_code": 0,
+      "raw_stdout": "{\"mask\":511,\"expected_mask\":511,\"pass\":true,\"validator_addr\":\"0x00009057c3716d5de8f80c9222b4a07950008483\",\"builder_addr\":\"0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483\",\"suite_digest\":\"0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152\"}",
+      "matches_expected": true
+    }
+  },
+  "byte_identical_across_all_4_targets": true,
+  "verdict": "PASS"
+}

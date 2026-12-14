@@ -1,0 +1,152 @@
+{
+  "schema": "ethereum-pq-conformance.coverage_deduplication.v2",
+  "methodology_notes": [
+    "Raw pass lines, distinct contract-qualified test functions, parent container tests, and terminal leaf cases are tracked as four distinct metrics.",
+    "Parent Go tests that spawn subtests are counted once under parent_container_tests and excluded from distinct_terminal_leaf_cases.",
+    "Repeated executions across revisions (sys-asm#60@e00c527b vs @fa4dbd67, and sys-asm#62@2b0cdb69) plus parameterized EELS expansions provide legitimate cross-revision drift and parameter-matrix coverage and are reported separately rather than treated as errors.",
+    "Standalone ZKAEDI Python/C99 checks are counted in their own bucket and never summed into upstream metrics."
+  ],
+  "upstream_suites": [
+    {
+      "suite_id": "sys_asm_pr62",
+      "repo": "ethereum/sys-asm",
+      "revision": "2b0cdb6909ca5e480acd1a4da22adffa405f6052",
+      "log_file": "sys_asm_pr62_2b0cdb69_forge.log",
+      "log_sha256": "433b5356afb99d245c2c21eec262f802fd3577c5fba4322f6e64ec0c43741e6c",
+      "raw_pass_lines": 88,
+      "distinct_contract_qualified_identities": 88,
+      "distinct_unqualified_method_names": 46
+    },
+    {
+      "suite_id": "sys_asm_pr60_e00c527",
+      "repo": "ethereum/sys-asm",
+      "revision": "e00c527bc34b6b5df09598e450433e635990f55f",
+      "log_file": "sys_asm_pr60_e00c527_forge.log",
+      "log_sha256": "ae7717e02c7a1ad336d06322ce83a9345bbac61631d0ce73b9718bb90322106a",
+      "raw_pass_lines": 106,
+      "distinct_contract_qualified_identities": 106,
+      "distinct_unqualified_method_names": 55
+    },
+    {
+      "suite_id": "sys_asm_pr60_fa4dbd67",
+      "repo": "ethereum/sys-asm",
+      "revision": "fa4dbd67441bbf3ef0dacccb1dbc3b3759b3bb1a",
+      "log_file": "sys_asm_pr60_fa4dbd67_forge.log",
+      "log_sha256": "26b0df0501b1d292fc00de4ef811e7e25052be2e3ff2be407d64a2ebc007425c",
+      "raw_pass_lines": 106,
+      "distinct_contract_qualified_identities": 106,
+      "distinct_unqualified_method_names": 55
+    },
+    {
+      "suite_id": "consensus_specs_5990",
+      "repo": "ethereum/consensus-specs",
+      "revision": "cc381baf14d838beb7323ac3a6858c2fcf61fef5",
+      "log_file": "consensus_specs_5990_pytest.log",
+      "log_sha256": "05560e2384b585e810263d471dd7440019550bd4bdccdb607478eb33d5368e65",
+      "raw_pass_lines": 37,
+      "distinct_test_functions": 37,
+      "distinct_parameterized_leaf_cases": 37
+    },
+    {
+      "suite_id": "eels_pr4183",
+      "repo": "ethereum/execution-specs",
+      "revision": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "log_file": "g12_eels_pr4183_pytest.log",
+      "log_sha256": "1d185f44bdf8ca37c78a3274ce41b4ac1dc836068c041fbcf502e0613e82cbd8",
+      "raw_pass_lines": 21,
+      "distinct_test_functions": 7,
+      "distinct_parameterized_leaf_cases": 21
+    },
+    {
+      "suite_id": "geth_pr36376",
+      "repo": "ethereum/go-ethereum",
+      "revision": "64a186f61afc25f99232189835c56b2f41bf91f5",
+      "log_file": "g13_geth_go_test.log",
+      "log_sha256": "534a3414bdbbdac7c061d46190bcf71637d4c2b2d8c1896e5efb7d4cfcd38667",
+      "raw_pass_lines": 119,
+      "top_level_tests": 81,
+      "parent_container_tests": 7,
+      "standalone_top_level_leaf_tests": 74,
+      "subtest_leaves": 38,
+      "distinct_terminal_leaf_cases": 112
+    }
+  ],
+  "foundry_reconciliation_with_prior_reports": {
+    "explanation": "Solidity test files instantiate symmetric Validator and Builder contract harnesses sharing method names; qualifying by Contract::method yields distinct executable test identities across contracts.",
+    "sys_asm_pr62": {
+      "contract_qualified": 88,
+      "unqualified_method_names": 46
+    },
+    "sys_asm_pr60_e00c527": {
+      "contract_qualified": 106,
+      "unqualified_method_names": 55
+    },
+    "sys_asm_pr60_fa4dbd67": {
+      "contract_qualified": 106,
+      "unqualified_method_names": 55
+    },
+    "across_all_3_sys_asm_runs": {
+      "distinct_contract_qualified_identities": 112,
+      "distinct_unqualified_method_names": 58
+    }
+  },
+  "global_summary": {
+    "raw_recorded_pass_lines": 477,
+    "distinct_test_functions_contract_qualified": 237,
+    "parent_container_tests_excluded_from_leaves": 7,
+    "distinct_terminal_leaf_cases": 282,
+    "cross_revision_and_repeated_leaf_executions": 188
+  },
+  "cross_revision_details": {
+    "sys_asm_pr60_e00c527_vs_fa4dbd67_shared": 106,
+    "sys_asm_pr60_vs_pr62_shared": 82,
+    "sys_asm_pr62_only_identities": [
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFeeConstant",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFullBlockSystemCall",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testInhibitorValues",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFeeConstant",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFullBlockSystemCall",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testInhibitorValues"
+    ],
+    "sys_asm_pr60_only_identities": [
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testEveryEntryBeforeFork",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testExcessBelowPreFork",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testExcessUpdate",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFeeAcrossBlocks",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFeeAroundTarget",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFeeBeforeFork",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFeePerTx",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFirstProof",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testFirstSystemCall",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testProofAtOtherLeaf",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testRequestBeforeFork",
+      "ethereum/sys-asm::PQBuilderRegistrationTest::testSystemCallWithInputBeforeFork",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testEveryEntryBeforeFork",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testExcessBelowPreFork",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testExcessUpdate",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFeeAcrossBlocks",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFeeAroundTarget",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFeeBeforeFork",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFeePerTx",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFirstProof",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testFirstSystemCall",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testProofAtOtherLeaf",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testRequestBeforeFork",
+      "ethereum/sys-asm::PQValidatorRegistrationTest::testSystemCallWithInputBeforeFork"
+    ],
+    "geth_parent_container_names": [
+      "ethereum/go-ethereum::core/vm::TestEIP8151BlockAccessList",
+      "ethereum/go-ethereum::core/vm::TestEIP8151RawCode",
+      "ethereum/go-ethereum::core::TestBALDelegatedCallFamilyStorage",
+      "ethereum/go-ethereum::core::TestBALDelegationInspection",
+      "ethereum/go-ethereum::core::TestBALPostExecutionQueueReads",
+      "ethereum/go-ethereum::core::TestEIP7851DelegationFork",
+      "ethereum/go-ethereum::core::TestEIP7851SetSelfDelegate"
+    ]
+  },
+  "standalone_harness_separate": {
+    "c99_bitmask_checks": 9,
+    "python_fixture_checks": 6,
+    "classifier": "standalone_simulation / compiler_parity"
+  }
+}

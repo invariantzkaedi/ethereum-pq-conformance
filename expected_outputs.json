@@ -1,0 +1,53 @@
+{
+  "bundle_name": "ethereum-pq-conformance-v1.0.0",
+  "independent_reference_provenance": {
+    "description": "Every expected value below was independently cross-checked against external reference tools alongside both standalone Python and C99 implementations.",
+    "reference_oracles": {
+      "keccak256_and_create2": {
+        "primary_oracle": "Foundry cast 1.9.0-stable (cast keccak, cast create2)",
+        "secondary_oracle": "pycryptodome 3.23.0 + eth_hash 0.8.0"
+      },
+      "fixture_digests": {
+        "oracle": "OpenSSL 3.5.5 dgst -sha256"
+      },
+      "c99_reference_compilers": [
+        "GCC 15.2.0 (-std=c99 -O2 -Wall -Wextra -Werror)",
+        "Clang 21.1.8 (-std=c99 -O2 -Wall -Wextra -Werror)"
+      ],
+      "upstream_fixture_origins": {
+        "execution_specs_pr4183": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31 (CC0-1.0)",
+        "sys_asm_pr60": "e00c527bc34b6b5df09598e450433e635990f55f (MIT)",
+        "sys_asm_pr62": "2b0cdb6909ca5e480acd1a4da22adffa405f6052 (MIT)",
+        "go_ethereum_pr36363_equivalence": "d8087aba2b926c19ef230de0717b6ddae061b7da (reference only; proven byte-identical to MIT sys-asm#60@e00c527)"
+      }
+    }
+  },
+  "standalone_python": {
+    "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+    "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+    "eels_4183_sha256": {
+      "validator_bin": "3f1703ed073741858fdb0390262f29f3060316b65aa64c027369196ca8f90597",
+      "builder_bin": "a8f2d9393cdbe5c001809d719234232474f557e1fb1b7d47c183a62ba6dc1a69"
+    },
+    "sys_asm_60_devnet0_sha256": {
+      "validator": "207e4854ac2d0bfd4750722eaaec8485712f5dd369f91812ef84e5542aea524b",
+      "builder": "025ef80bd6c59b9983b57cf85f280a13340e52db5ac766b9bd08148e1c17b9f5"
+    },
+    "leanxmss_pop_chain_1_leaves_le": [
+      "0x0",
+      "0xa5c37e19",
+      "0xffffffff",
+      "0x6ae60bcd",
+      "0x9b226a10"
+    ],
+    "pass": true
+  },
+  "c99_expected_output": {
+    "mask": 511,
+    "expected_mask": 511,
+    "pass": true,
+    "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+    "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+    "suite_digest": "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+  }
+}

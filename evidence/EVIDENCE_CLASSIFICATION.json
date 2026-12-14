@@ -1,0 +1,72 @@
+{
+  "schema": "ethereum-pq-conformance.evidence_classification.v2",
+  "principle": "Every verification claim is bound to its exact execution environment and oracle assumptions. Local Windows Python checks, WSL native GCC/Clang compilation, hosted GitHub Actions CI, and independent third-party attestation are strictly separated.",
+  "environments_and_tiers": {
+    "1_static_inspection": {
+      "status": "RECORDED",
+      "items": [
+        "EIP-8483 specification & PR #12861 diff inspection",
+        "EVM PUSH/CALLDATALOAD/SHR bytecode comparison between MIT sys-asm#60 (devnet-0) and CC0 execution-specs#4183 (devnet-1)",
+        "consensus-specs#5990@cc381baf diff inspection"
+      ]
+    },
+    "2_standalone_simulation": {
+      "status": "VERIFIED_LOCALLY",
+      "artifacts": ["src/eip8483_conformance.py", "src/eip8483_conformance.c", "src/eip8483_pinned_vectors.h"],
+      "checks": [
+        "EIP-7997 CREATE2 deployment address derivation",
+        "Initcode[10:] byte-for-byte runtime equality against execution-specs#4183",
+        "Devnet-0 leaf-0 guard opcode scan",
+        "EIP-7685 0x05/0x06 wire lengths and leanxmss leaf index decode",
+        "CL #5990 bounded slot asymmetry model"
+      ]
+    },
+    "3_official_upstream_test_execution_archived": {
+      "status": "VERIFIED_LOCALLY_IN_SYNKRISIS_PREDECESSOR",
+      "summary": {
+        "raw_recorded_pass_lines": 477,
+        "distinct_test_functions_contract_qualified": 237,
+        "parent_container_tests_excluded_from_leaves": 7,
+        "distinct_terminal_leaf_cases": 282
+      },
+      "details_file": "evidence/COVERAGE_DEDUPLICATION.json"
+    },
+    "4_environment_specific_local_verification": {
+      "windows_11_native": {
+        "verified": [
+          "Python 3.12.10 stdlib cleanroom harness (src/eip8483_conformance.py)",
+          "100% SHA256SUMS manifest verification",
+          "Foundry cast 1.9.0 Keccak-256 and CREATE2 oracle cross-check",
+          "Optional ZCC Win64 native and --target=wasm32 (Node.js v26.13.1) compilation and execution",
+          "Fail-closed negative verifier suite (manifest, coverage, missing-compiler)"
+        ],
+        "not_installed_locally_on_windows_native": [
+          "Native Windows GCC or Clang C99 compiler (deferred to WSL locally and to windows-latest CI in P3)",
+          "Windows cryptography Python package for Ed25519 (verified on WSL locally and both OS runners in CI)"
+        ]
+      },
+      "wsl2_ubuntu_linux": {
+        "verified": [
+          "Python 3.14.4 cleanroom harness",
+          "GCC 15.2.0 (-std=c99 -O2 -Wall -Wextra -Werror)",
+          "Clang 21.1.8 (-std=c99 -O2 -Wall -Wextra -Werror)",
+          "Detached Ed25519 signature verification (cryptography 46.0.5)",
+          "Foundry cast 1.9.0 oracle cross-check",
+          "OpenSSL 3.5.5 digest check",
+          "Fail-closed negative verifier suite including tampered Ed25519 signature rejection",
+          "Clean archive extraction and verification from release tarball"
+        ]
+      }
+    },
+    "5_hosted_ci_reproduction": {
+      "status": "NOT_MET_PENDING_P3",
+      "target_workflow": ".github/workflows/conformance-ci.yml",
+      "jobs": ["linux-cleanroom (ubuntu-latest)", "windows-cleanroom (windows-latest)", "hygiene-and-manifest (ubuntu-latest)"],
+      "note": "Hosted GitHub Actions execution requires owner P4 authorization before repository creation and push."
+    },
+    "6_independent_third_party_reproduction": {
+      "status": "NOT_MET",
+      "note": "Requires verification outside the author's local machine and GitHub Actions account."
+    }
+  }
+}

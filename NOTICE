@@ -1,0 +1,29 @@
+NOTICE — Third-Party Upstream Fixtures & Attribution
+
+This repository contains original conformance harnesses, verification tooling,
+and structured evidence artifacts licensed under the MIT License (see LICENSE),
+together with unmodified third-party Ethereum fixture artifacts pinned to exact
+upstream commits. Complete per-file attribution appears in
+LICENSES/SPDX_INVENTORY.json and fixtures/pinned_revisions.json.
+
+1. ethereum/execution-specs (CC0-1.0 Universal)
+   - Commit: 794eb2d6e567aa5b00043d4af6a35bfc33dfdd31 (PR #4183)
+   - Files:
+     * fixtures/validator_pq_registration_request.bin
+     * fixtures/builder_pq_registration_request.bin
+     * fixtures/validator_pq_registration_factory_deploy.json
+     * fixtures/builder_pq_registration_factory_deploy.json
+     * fixtures/leanxmss_pop_chain_1.json
+   - License text: LICENSES/CC0_1.0_execution_specs.txt
+
+2. ethereum/sys-asm (MIT License)
+   - Commit: e00c527bc34b6b5df09598e450433e635990f55f (PR #60)
+   - Files:
+     * fixtures/sys_asm_60_validator_main.hex
+     * fixtures/sys_asm_60_builder_main.hex
+   - License text: LICENSES/MIT_sys_asm.txt
+
+3. ethereum/go-ethereum (LGPL-3.0-or-later — NOT REDISTRIBUTED)
+   - Referenced strictly by commit SHA (d8087aba2b926c19ef230de0717b6ddae061b7da,
+     PR #36363; 64a186f61afc25f99232189835c56b2f41bf91f5, PR #36376) and SHA-256
+     equivalence. Zero go-ethereum source files are included in this release.

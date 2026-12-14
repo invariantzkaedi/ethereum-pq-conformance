@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or evidence ledger, please cite it using the metadata below."
+type: software
+title: "ethereum-pq-conformance: Portable Ethereum Post-Quantum Protocol Conformance & Reproducibility Toolkit"
+version: 1.0.0
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/invariantzkaedi/ethereum-pq-conformance"
+authors:
+  - alias: "invariantzkaedi"
+keywords:
+  - ethereum
+  - post-quantum
+  - eip-8483
+  - conformance-testing
+  - reproducibility
+  - c99
+  - webassembly

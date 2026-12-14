@@ -1,0 +1,80 @@
+{
+  "package_name": "ethereum-pq-conformance",
+  "spdx_policy": "MIT + CC0-1.0 only (no LGPL-3.0 redistribution; go-ethereum#36363 referenced by commit SHA and proven byte-identical to MIT sys-asm#60@e00c527)",
+  "upstream_revisions": {
+    "ethereum/EIPs": {
+      "eip_8483_base_commit": "c0a4ab4c1b",
+      "eip_8483_blob_sha1": "9a910673473b5c7b7d64eca01af6a2bb3a453dab",
+      "pr_12861_head": "245d27a4891fccc5ed20ea5c047312bde1e0b1a9",
+      "pr_12902_head": "181e74322e6cbe48960293d61c096bbc95161fb1"
+    },
+    "ethereum/execution-specs": {
+      "pr_4183_head": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "license": "CC0-1.0",
+      "fixtures": {
+        "validator_pq_registration_request.bin": {
+          "bytes": 1089,
+          "sha256": "3f1703ed073741858fdb0390262f29f3060316b65aa64c027369196ca8f90597"
+        },
+        "builder_pq_registration_request.bin": {
+          "bytes": 1071,
+          "sha256": "a8f2d9393cdbe5c001809d719234232474f557e1fb1b7d47c183a62ba6dc1a69"
+        },
+        "validator_pq_registration_factory_deploy.json": {
+          "bytes": 2360,
+          "sha256": "464e766b7a2b27abe74964325bb922b88b9ca9438ace168ef0a85d790498c950"
+        },
+        "builder_pq_registration_factory_deploy.json": {
+          "bytes": 2324,
+          "sha256": "27958a58aa17ba371af78eb8c8e35e21fc9d7e9a39a5d81d291eb47150c7a7af"
+        },
+        "leanxmss_pop_chain_1.json": {
+          "bytes": 20261,
+          "sha256": "a2cbac56aa155b512036342329bf7910672f8160b3eeb55123f5094684149382"
+        }
+      }
+    },
+    "ethereum/sys-asm": {
+      "pr_60_tested_head": "e00c527bc34b6b5df09598e450433e635990f55f",
+      "pr_60_drifted_head": "fa4dbd67441bbf3ef0dacccb1dbc3b3759b3bb1a",
+      "pr_62_head": "2b0cdb6909ca5e480acd1a4da22adffa405f6052",
+      "license": "MIT",
+      "fixtures": {
+        "sys_asm_60_validator_main.hex": {
+          "bytes": 2594,
+          "sha256": "2c06f111c62701926db7ccd2cb27ff14289820a5867411a34791274d67562685",
+          "decoded_bytes": 1297,
+          "decoded_sha256": "207e4854ac2d0bfd4750722eaaec8485712f5dd369f91812ef84e5542aea524b"
+        },
+        "sys_asm_60_builder_main.hex": {
+          "bytes": 2550,
+          "sha256": "f29709e2242d536f730030dbc77fc0de2d1ce5823656e470a0c162a06088686b",
+          "decoded_bytes": 1275,
+          "decoded_sha256": "025ef80bd6c59b9983b57cf85f280a13340e52db5ac766b9bd08148e1c17b9f5"
+        }
+      }
+    },
+    "ethereum/consensus-specs": {
+      "pr_5990_head": "cc381baf14d838beb7323ac3a6858c2fcf61fef5",
+      "pr_5975_head": "bfc0d92d6f4e025a8c0e46269cee16bdf3ddd977"
+    },
+    "ethereum/go-ethereum": {
+      "pr_36361_head": "c160a5910e27a2f6f5dd045a0c35b5d51322db87",
+      "pr_36363_head": "d8087aba2b926c19ef230de0717b6ddae061b7da",
+      "pr_36376_head": "64a186f61afc25f99232189835c56b2f41bf91f5",
+      "reference_only_equivalence": {
+        "license": "LGPL-3.0-or-later (NOT redistributed here)",
+        "ValidatorPQRegistrationCode_raw_sha256": "207e4854ac2d0bfd4750722eaaec8485712f5dd369f91812ef84e5542aea524b",
+        "BuilderPQRegistrationCode_raw_sha256": "025ef80bd6c59b9983b57cf85f280a13340e52db5ac766b9bd08148e1c17b9f5",
+        "proven_identical_to_mit_fixture": [
+          "sys_asm_60_validator_main.hex",
+          "sys_asm_60_builder_main.hex"
+        ]
+      }
+    },
+    "ethereum-mldsa44-test-vectors": {
+      "published_corpus_commit": "e1438228865878bbba438069e126e305d8f78e47",
+      "local_repo_head": "1fb5321a6a4e1f5c9e87163f0fd0e3f9d55cc23b"
+    }
+  }
+}

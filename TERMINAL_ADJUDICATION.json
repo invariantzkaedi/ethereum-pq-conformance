@@ -1,0 +1,34 @@
+{
+  "schema": "ethereum-pq-conformance.terminal_adjudication.v2",
+  "campaign": "ZKAEDI EKDOSIS OMEGA",
+  "repository": "invariantzkaedi/ethereum-pq-conformance",
+  "release_version": "v1.0.0",
+  "terminal_classification": "PUBLICATION_CANDIDATE",
+  "classification_ladder": {
+    "LOCAL_QUALIFIED": {
+      "status": "MET",
+      "basis": "Verified across stdlib Python, WSL2 GCC 15.2.0 & Clang 21.1.8, optional ZCC Win64 & WASM32 (4/4 parity), Foundry cast 1.9.0 oracle, fail-closed negative tests, and archived SYNKRISIS suites."
+    },
+    "PUBLICATION_CANDIDATE": {
+      "status": "MET",
+      "basis": "Minimal standalone repository packaged with corrected coverage math (477 pass lines / 237 functions / 7 parent containers / 282 terminal leaves), canonical Candidate A-E register, clean 3-bucket MIT+CC0-1.0 SPDX inventory, SHA-pinned CI workflows, hygiene scan pass, 100% SHA256SUMS, detached Ed25519 signatures, and byte-deterministic v1.0.0 archives."
+    },
+    "HOSTED_CI_REPRODUCED": {
+      "status": "NOT_MET",
+      "basis": "Pending P3 execution of .github/workflows/conformance-ci.yml on GitHub-hosted ubuntu-latest and windows-latest runners after owner P4 approval."
+    },
+    "PUBLIC_RELEASED": {
+      "status": "NOT_MET",
+      "basis": "Pending explicit owner P4 authorization and successful hosted CI prior to v1.0.0 tag/release publication."
+    },
+    "INDEPENDENTLY_REPRODUCED": {
+      "status": "NOT_MET",
+      "basis": "Requires reproduction and verification by an independently controlled third party outside the author's host and GitHub account."
+    },
+    "UPSTREAM_ADOPTED": {
+      "status": "NOT_MET",
+      "basis": "No upstream adoption claimed; EIP-8557 vectors on ethereum/EIPs#12902 remain pending reviewer verification; zero upstream pushes or PRs authorized."
+    }
+  },
+  "upstream_mutations_performed": 0
+}

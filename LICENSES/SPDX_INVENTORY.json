@@ -1,0 +1,233 @@
+{
+  "schema": "ethereum-pq-conformance.spdx_inventory.v2",
+  "allowed_licenses": [
+    "MIT",
+    "CC0-1.0"
+  ],
+  "lgpl_files_count": 0,
+  "unattributed_files_count": 0,
+  "total_inventoried_files": 38,
+  "source_code_and_scripts": [
+    {
+      "path": ".github/workflows/conformance-ci.yml",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "scripts/audit_release_hygiene.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "scripts/compute_deduplicated_coverage.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "scripts/run_zcc_lane.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "src/eip8483_conformance.c",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "src/eip8483_conformance.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "src/eip8483_pinned_vectors.h",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "tests/test_verify_cleanroom_fail_closed.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "verifier/verify_cleanroom.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    }
+  ],
+  "third_party_upstream_fixtures": [
+    {
+      "path": "LICENSES/CC0_1.0_execution_specs.txt",
+      "spdx_license": "CC0-1.0",
+      "upstream_repo": "ethereum/execution-specs",
+      "upstream_commit": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "upstream_path": "LICENSE.md",
+      "license_text": "LICENSES/CC0_1.0_execution_specs.txt"
+    },
+    {
+      "path": "LICENSES/MIT_sys_asm.txt",
+      "spdx_license": "MIT",
+      "upstream_repo": "ethereum/sys-asm",
+      "upstream_commit": "e00c527bc34b6b5df09598e450433e635990f55f",
+      "upstream_path": "LICENSE",
+      "license_text": "LICENSES/MIT_sys_asm.txt"
+    },
+    {
+      "path": "fixtures/builder_pq_registration_factory_deploy.json",
+      "spdx_license": "CC0-1.0",
+      "upstream_repo": "ethereum/execution-specs",
+      "upstream_commit": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "upstream_path": "packages/testing/src/execution_testing/forks/forks/eips/bogota/contracts/builder_pq_registration_factory_deploy.json",
+      "license_text": "LICENSES/CC0_1.0_execution_specs.txt"
+    },
+    {
+      "path": "fixtures/builder_pq_registration_request.bin",
+      "spdx_license": "CC0-1.0",
+      "upstream_repo": "ethereum/execution-specs",
+      "upstream_commit": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "upstream_path": "packages/testing/src/execution_testing/forks/forks/eips/bogota/contracts/builder_pq_registration_request.bin",
+      "license_text": "LICENSES/CC0_1.0_execution_specs.txt"
+    },
+    {
+      "path": "fixtures/leanxmss_pop_chain_1.json",
+      "spdx_license": "CC0-1.0",
+      "upstream_repo": "ethereum/execution-specs",
+      "upstream_commit": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "upstream_path": "packages/testing/src/execution_testing/forks/forks/eips/bogota/contracts/leanxmss_pop_chain_1.json",
+      "license_text": "LICENSES/CC0_1.0_execution_specs.txt"
+    },
+    {
+      "path": "fixtures/sys_asm_60_builder_main.hex",
+      "spdx_license": "MIT",
+      "upstream_repo": "ethereum/sys-asm",
+      "upstream_commit": "e00c527bc34b6b5df09598e450433e635990f55f",
+      "upstream_path": "out/pq_builder_registrations/main.hex",
+      "license_text": "LICENSES/MIT_sys_asm.txt"
+    },
+    {
+      "path": "fixtures/sys_asm_60_validator_main.hex",
+      "spdx_license": "MIT",
+      "upstream_repo": "ethereum/sys-asm",
+      "upstream_commit": "e00c527bc34b6b5df09598e450433e635990f55f",
+      "upstream_path": "out/pq_validator_registrations/main.hex",
+      "license_text": "LICENSES/MIT_sys_asm.txt"
+    },
+    {
+      "path": "fixtures/validator_pq_registration_factory_deploy.json",
+      "spdx_license": "CC0-1.0",
+      "upstream_repo": "ethereum/execution-specs",
+      "upstream_commit": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "upstream_path": "packages/testing/src/execution_testing/forks/forks/eips/bogota/contracts/validator_pq_registration_factory_deploy.json",
+      "license_text": "LICENSES/CC0_1.0_execution_specs.txt"
+    },
+    {
+      "path": "fixtures/validator_pq_registration_request.bin",
+      "spdx_license": "CC0-1.0",
+      "upstream_repo": "ethereum/execution-specs",
+      "upstream_commit": "794eb2d6e567aa5b00043d4af6a35bfc33dfdd31",
+      "upstream_path": "packages/testing/src/execution_testing/forks/forks/eips/bogota/contracts/validator_pq_registration_request.bin",
+      "license_text": "LICENSES/CC0_1.0_execution_specs.txt"
+    }
+  ],
+  "generated_evidence_and_documentation": [
+    {
+      "path": ".gitignore",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "CITATION.cff",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "DEPENDENCIES.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "LICENSE",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "LICENSES/SPDX_INVENTORY.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "LIMITATIONS.md",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "NOTICE",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "README.md",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "RELEASE_NOTES_v1.0.0.md",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "TERMINAL_ADJUDICATION.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "TERMINAL_ADJUDICATION.json.sig",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "evidence/CANDIDATE_REGISTER.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "evidence/COVERAGE_DEDUPLICATION.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "evidence/EVIDENCE_CLASSIFICATION.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "evidence/zcc_qualification_receipt.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "expected_outputs.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "fixtures/pinned_revisions.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "verifier/ed25519_public.pem",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    }
+  ]
+}

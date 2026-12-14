@@ -1,0 +1,63 @@
+{
+  "schema": "ethereum-pq-conformance.candidate_register.v2",
+  "upstream_submission_policy": "STRICT_READ_ONLY (zero upstream PRs, pushes, issues, or review comments authorized)",
+  "stable_id_reconciliation_note": "Preserves stable canonical IDs (CANDIDATE_A..CANDIDATE_E) established across prior DIASTAVROSIS/SYNKRISIS campaigns. Fixes the temporary identifier shift in EXOMARTYRIA where Candidate B had been described as a draft difference instead of the portable conformance capsule.",
+  "candidates": [
+    {
+      "candidate_id": "CANDIDATE_A",
+      "legacy_aliases": ["CANDIDATE_A_EIP8483_0x01_CREDENTIALS"],
+      "topic": "EIPS/eip-8483.md 0x01 and 0x02 withdrawal credential validation prose alignment",
+      "disposition": "REJECTED_DUPLICATE",
+      "prior_g08_verdict": "EXISTING_UPSTREAM_WORK",
+      "upstream_reference": "https://github.com/ethereum/EIPs/pull/12861",
+      "upstream_commit": "245d27a4891fccc5ed20ea5c047312bde1e0b1a9",
+      "author": "Mannan-Goyal",
+      "reason": "Already addressed upstream by PR #12861; duplicate submission prohibited."
+    },
+    {
+      "candidate_id": "CANDIDATE_B",
+      "legacy_aliases": ["CANDIDATE_F_PORTABLE_CONFORMANCE_CAPSULE"],
+      "topic": "Standalone portable C99/WASM32 and stdlib Python EIP-8483 conformance toolkit",
+      "disposition": "PUBLICATION_CANDIDATE_SELF_PUBLISHED",
+      "prior_g08_verdict": "INDEPENDENTLY_REPRODUCED",
+      "target_repository": "invariantzkaedi/ethereum-pq-conformance",
+      "target_release": "v1.0.0",
+      "reason": "Independent engineering resource providing cross-compiler C99/Python verification, cross-revision bytecode lag scanning, and clean MIT/CC0-1.0 fixtures under the author's own repository with zero upstream PRs."
+    },
+    {
+      "candidate_id": "CANDIDATE_C",
+      "legacy_aliases": ["CANDIDATE_C_GETH_DEVNET1_SYNC"],
+      "topic": "go-ethereum EIP-8483 devnet-1 sync and tracked devnet-0 -> devnet-1 draft bytecode difference (leaf-0 guard and 0xfe pre-fork excess)",
+      "disposition": "HOLD",
+      "prior_g08_verdict": "INTENTIONAL_DRAFT_DIFFERENCE",
+      "upstream_references": [
+        "ethereum/go-ethereum#36363@d8087aba2b926c19ef230de0717b6ddae061b7da",
+        "ethereum/go-ethereum#36378",
+        "ethereum/sys-asm#60@e00c527bc34b6b5df09598e450433e635990f55f",
+        "ethereum/sys-asm#62@2b0cdb6909ca5e480acd1a4da22adffa405f6052",
+        "ethereum/execution-specs#4183@794eb2d6e567aa5b00043d4af6a35bfc33dfdd31"
+      ],
+      "reason": "Expected devnet-0 -> devnet-1 transition tracked across open upstream PRs; kept on hold with no upstream submission."
+    },
+    {
+      "candidate_id": "CANDIDATE_D",
+      "legacy_aliases": ["CANDIDATE_D_CL5990_RESUBMISSION_ASYMMETRY"],
+      "topic": "consensus-specs#5990 validator vs builder identical-resubmission slot behavior",
+      "disposition": "NO_ACTION_INTENTIONAL",
+      "prior_g08_verdict": "EXISTING_UPSTREAM_WORK",
+      "upstream_reference": "https://github.com/ethereum/consensus-specs/pull/5990",
+      "upstream_commit": "cc381baf14d838beb7323ac3a6858c2fcf61fef5",
+      "reason": "Intentional behavior explicitly tested (37/37 passing) and peer-reviewed together in #5990."
+    },
+    {
+      "candidate_id": "CANDIDATE_E",
+      "legacy_aliases": ["CANDIDATE_E_EIP8557_PR12902"],
+      "topic": "EIP-8557 ML-DSA-44 32-byte empty-context and EIP-8141 FrameTx vector contribution",
+      "disposition": "PRESERVED_AWAITING_REVIEWER",
+      "prior_g08_verdict": "REPORTED",
+      "upstream_reference": "https://github.com/ethereum/EIPs/pull/12902",
+      "published_corpus_commit": "e1438228865878bbba438069e126e3f9d55cc23b",
+      "reason": "Preserved unmodified at its published revision while reviewer verification remains pending."
+    }
+  ]
+}
