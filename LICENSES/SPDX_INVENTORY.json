@@ -6,7 +6,7 @@
   ],
   "lgpl_files_count": 0,
   "unattributed_files_count": 0,
-  "total_inventoried_files": 38,
+  "total_inventoried_files": 39,
   "source_code_and_scripts": [
     {
       "path": ".github/workflows/conformance-ci.yml",
@@ -129,6 +129,11 @@
     }
   ],
   "generated_evidence_and_documentation": [
+    {
+      "path": ".gitattributes",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
     {
       "path": ".gitignore",
       "spdx_license": "MIT",

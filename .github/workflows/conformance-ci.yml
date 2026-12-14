@@ -26,6 +26,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gcc clang
           python3 -m pip install --no-cache-dir cryptography==46.0.5
+          which gcc clang
+          gcc --version | head -n 1
+          gcc -dumpmachine
+          clang --version | head -n 1
+          clang -dumpmachine
 
       - name: Run mandatory cleanroom verification
         run: |
@@ -50,15 +55,39 @@ jobs:
       - name: Install Ed25519 cryptography
         run: python -m pip install --no-cache-dir cryptography==46.0.5
 
-      - name: Verify C99 compiler availability and run mandatory cleanroom check
+      - name: Resolve C99 compiler and run mandatory cleanroom check
         shell: pwsh
         run: |
-          python -O -B verifier/verify_cleanroom.py --require-c-compiler --require-ed25519
+          $ErrorActionPreference = 'Stop'
+          foreach ($dir in @('C:\ProgramData\mingw64\mingw64\bin', 'C:\msys64\mingw64\bin', 'C:\msys64\ucrt64\bin', 'C:\Program Files\LLVM\bin')) {
+            if ((Test-Path $dir) -and ($env:PATH -notlike "*$dir*")) {
+              $env:PATH = "$dir;$env:PATH"
+            }
+          }
+          $resolved = $null
+          foreach ($candidate in @('gcc', 'clang')) {
+            $cmd = Get-Command $candidate -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($cmd) {
+              $resolved = $candidate
+              Write-Host "RESOLVED_COMPILER=$candidate"
+              Write-Host "RESOLVED_PATH=$($cmd.Source)"
+              & $candidate --version | Select-Object -First 1
+              Write-Host "RESOLVED_TARGET=$(& $candidate -dumpmachine)"
+              break
+            }
+          }
+          if (-not $resolved) {
+            throw "Mandatory Windows C99 compiler (gcc or clang) not found on runner"
+          }
+          python -O -B verifier/verify_cleanroom.py --require-c-compiler --compilers $resolved --require-ed25519
+          if ($LASTEXITCODE -ne 0) { throw "verify_cleanroom.py failed" }
 
       - name: Run fail-closed negative verifier tests
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           python -O -B tests/test_verify_cleanroom_fail_closed.py
+          if ($LASTEXITCODE -ne 0) { throw "test_verify_cleanroom_fail_closed.py failed" }
 
   hygiene-and-manifest:
     name: Release Hygiene, Action Pinning & SPDX Audit
