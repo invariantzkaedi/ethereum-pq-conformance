@@ -34,7 +34,7 @@ def main() -> None:
     for dp, dns, fns in os.walk(ROOT_DIR):
         dns[:] = [d for d in dns if d not in (".git", "__pycache__", ".pytest_cache")]
         for fn in fns:
-            if fn.endswith(".pyc"):
+            if fn == ".git" or fn.endswith(".pyc"):
                 continue
             fp = Path(dp) / fn
             rel = fp.relative_to(ROOT_DIR).as_posix()
@@ -76,7 +76,7 @@ def main() -> None:
         for dp, dns, fns in os.walk(ROOT_DIR):
             dns[:] = [d for d in dns if d not in (".git", "__pycache__", ".pytest_cache")]
             for fn in fns:
-                if fn.endswith(".pyc"):
+                if fn == ".git" or fn.endswith(".pyc"):
                     continue
                 rel = (Path(dp) / fn).relative_to(ROOT_DIR).as_posix()
                 if rel in ("SHA256SUMS", "SHA256SUMS.sig"):

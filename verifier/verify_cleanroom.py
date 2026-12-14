@@ -64,7 +64,7 @@ def verify_sha256sums(root: Path) -> int:
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", ".pytest_cache")]
         for fn in filenames:
-            if fn.endswith(".pyc"):
+            if fn == ".git" or fn.endswith(".pyc"):
                 continue
             rel = (Path(dirpath) / fn).relative_to(root).as_posix()
             if rel in ("SHA256SUMS", "SHA256SUMS.sig"):

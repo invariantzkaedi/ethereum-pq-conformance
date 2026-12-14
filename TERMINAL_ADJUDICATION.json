@@ -1,33 +1,38 @@
 {
   "schema": "ethereum-pq-conformance.terminal_adjudication.v2",
-  "campaign": "ZKAEDI EKDOSIS OMEGA",
+  "campaign": "ZKAEDI APODEIXIS OMEGA",
   "repository": "invariantzkaedi/ethereum-pq-conformance",
-  "release_version": "v1.0.0",
+  "branch": "feat/apodeixis-v1.1.0-rc1",
+  "release_version": "v1.1.0-rc.1",
+  "baseline_preserved": {
+    "tag": "v1.0.0",
+    "commit": "abc7c8059b6c77d50583a41d35fe7fecf3165b24"
+  },
   "terminal_classification": "PUBLICATION_CANDIDATE",
   "classification_ladder": {
     "LOCAL_QUALIFIED": {
       "status": "MET",
-      "basis": "Verified across stdlib Python, WSL2 GCC 15.2.0 & Clang 21.1.8, optional ZCC Win64 & WASM32 (4/4 parity), Foundry cast 1.9.0 oracle, fail-closed negative tests, and archived SYNKRISIS suites."
+      "basis": "Verified across stdlib Python, WSL2 GCC 15.2.0 & Clang 21.1.8, ZCC Win64 & WASM32 (0 imports), Foundry cast 1.9.0 oracle, Chromium/Firefox/WebKit offline browser runs, and G09 negative controls."
     },
     "PUBLICATION_CANDIDATE": {
       "status": "MET",
-      "basis": "Minimal standalone repository packaged with corrected coverage math (477 pass lines / 237 functions / 7 parent containers / 282 terminal leaves), canonical Candidate A-E register, clean 3-bucket MIT+CC0-1.0 SPDX inventory, SHA-pinned CI workflows, hygiene scan pass, 100% SHA256SUMS, detached Ed25519 signatures, and byte-deterministic v1.0.0 archives."
+      "basis": "Release candidate sealed on isolated branch feat/apodeixis-v1.1.0-rc1 with 100% SHA256SUMS, Ed25519 signatures, clean MIT+CC0-1.0 SPDX inventory, digest-pinned non-root Dockerfile, and macOS ARM64 CI workflow."
     },
     "HOSTED_CI_REPRODUCED": {
-      "status": "NOT_MET",
-      "basis": "Pending P3 execution of .github/workflows/conformance-ci.yml on GitHub-hosted ubuntu-latest and windows-latest runners after owner P4 approval."
+      "status": "PENDING_BRANCH_CI_EXECUTION",
+      "basis": "Evaluated via GitHub Actions workflow on feat/apodeixis-v1.1.0-rc1 across Linux, Windows, macOS ARM64, offline Docker container, and hygiene jobs."
     },
     "PUBLIC_RELEASED": {
       "status": "NOT_MET",
-      "basis": "Pending explicit owner P4 authorization and successful hosted CI prior to v1.0.0 tag/release publication."
+      "basis": "Main branch merge, v1.1.0-rc.1 tag, and public release remain held pending explicit owner authorization."
     },
     "INDEPENDENTLY_REPRODUCED": {
       "status": "NOT_MET",
-      "basis": "Requires reproduction and verification by an independently controlled third party outside the author's host and GitHub account."
+      "basis": "Requires independent third-party reproduction outside owner host and GitHub account."
     },
     "UPSTREAM_ADOPTED": {
       "status": "NOT_MET",
-      "basis": "No upstream adoption claimed; EIP-8557 vectors on ethereum/EIPs#12902 remain pending reviewer verification; zero upstream pushes or PRs authorized."
+      "basis": "Independent ZKAEDI research toolkit; zero Ethereum Foundation endorsement or upstream adoption claimed."
     }
   },
   "upstream_mutations_performed": 0

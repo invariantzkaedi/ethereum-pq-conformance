@@ -1,9 +1,11 @@
 * text=auto eol=lf
 *.bin -text
+*.wasm -text
 *.hex text eol=lf
 *.c text eol=lf
 *.h text eol=lf
 *.py text eol=lf
+*.html text eol=lf
 *.yml text eol=lf
 *.json text eol=lf
 *.md text eol=lf
@@ -11,6 +13,7 @@
 *.txt text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+Dockerfile text eol=lf
 LICENSE text eol=lf
 NOTICE text eol=lf
 SHA256SUMS -text

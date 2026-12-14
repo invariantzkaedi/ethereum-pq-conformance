@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;" />
+  <title>EIP-8483 Browser Verification Studio — ZKAEDI APÓDEIXIS Ω</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121926;
+      --panel-2: #172133;
+      --border: #27344d;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.01em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; border: 1px solid var(--border); background: var(--panel);
+    }
+    .badge.ok { border-color: rgba(34,197,94,0.45); color: var(--ok); }
+    .badge.info { border-color: rgba(56,189,248,0.45); color: var(--accent); }
+    .notice {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kv { display: grid; grid-template-columns: 145px 1fr; gap: 6px 10px; font-size: 0.84rem; }
+    .k { color: var(--muted); }
+    .v { font-family: var(--mono); word-break: break-all; color: var(--text); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    button, label.file-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button:hover, label.file-btn:hover { filter: brightness(1.12); }
+    input[type="file"] { display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+    }
+    .pill.pass { background: rgba(34,197,94,0.16); color: var(--ok); }
+    .pill.fail { background: rgba(239,68,68,0.16); color: var(--err); }
+    .err-box {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45);
+      color: #fecaca; font-family: var(--mono); font-size: 0.82rem;
+    }
+    .err-box.visible { display: block; }
+    pre {
+      background: #080b11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>EIP-8483 Offline Browser Verification Studio</h1>
+        <p class="subtitle">Freestanding ZCC WASM32 Execution + Independent Pure-JS Keccak-256 / CREATE2 Fixture Verifier (Zero CDN / Zero Network)</p>
+      </div>
+      <div class="badges">
+        <span class="badge info">Offline CSP Active</span>
+        <span class="badge ok" id="overall-badge">Initializing...</span>
+      </div>
+    </header>
+
+    <div class="notice" id="scope-notice">
+      <strong>Verification Scope Notice:</strong> This page executes the freestanding WebAssembly module (9 compiled C99 checks) and an independent pure-JS Keccak-256 / CREATE2 / EVM scanner for local fixtures entirely offline in your browser. It does <strong>not</strong> connect to wallets/RPCs and does <strong>not</strong> verify repository <code>SHA256SUMS</code> or detached Ed25519 release signatures &mdash; run <code>python3 -O -B verifier/verify_cleanroom.py --require-c-compiler --require-ed25519</code> for full archive integrity and cryptographic provenance.
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>
+          <span>1. WASM32 Execution Summary</span>
+          <span class="pill pass" id="wasm-status-pill">PENDING</span>
+        </h2>
+        <div class="controls">
+          <button class="primary" id="run-wasm-btn">Re-run Bundled WASM32</button>
+          <label class="file-btn">Load Custom .wasm (&le;512 KiB)<input type="file" id="wasm-file-input" accept=".wasm" /></label>
+          <button id="export-receipt-btn">Export JSON Receipt</button>
+        </div>
+        <div class="kv">
+          <div class="k">WASM SHA-256</div><div class="v" id="out-wasm-sha">-</div>
+          <div class="k">Expected Digest</div><div class="v">8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a</div>
+          <div class="k">WASM Size</div><div class="v" id="out-wasm-size">-</div>
+          <div class="k">WASM Imports</div><div class="v" id="out-wasm-imports">-</div>
+          <div class="k">Computed Mask</div><div class="v" id="out-mask">-</div>
+          <div class="k">Validator Addr</div><div class="v" id="out-val-addr">-</div>
+          <div class="k">Builder Addr</div><div class="v" id="out-bld-addr">-</div>
+          <div class="k">Suite Digest</div><div class="v" id="out-suite-digest">-</div>
+          <div class="k">Execution Time</div><div class="v" id="out-exec-ms">-</div>
+          <div class="k">JS Heap Used</div><div class="v" id="out-heap">-</div>
+        </div>
+        <div class="err-box" id="wasm-error-box"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>2. Bounded Local Fixture Import (&le;1 MiB)</span>
+          <span class="pill" id="fixture-status-pill">IDLE</span>
+        </h2>
+        <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">
+          Inspect local <code>*_factory_deploy.json</code>, <code>leanxmss_pop_chain_1.json</code>, <code>*.bin</code>, or <code>*.hex</code> files offline via independent pure-JS Keccak-256 + CREATE2 + EVM opcode scan.
+        </p>
+        <div class="controls">
+          <label class="file-btn">Import Local Fixture<input type="file" id="fixture-file-input" accept=".json,.bin,.hex" /></label>
+        </div>
+        <div class="kv" id="fixture-kv">
+          <div class="k">Filename</div><div class="v" id="fx-name">-</div>
+          <div class="k">Detected Kind</div><div class="v" id="fx-kind">-</div>
+          <div class="k">Bytes</div><div class="v" id="fx-bytes">-</div>
+          <div class="k">SHA-256</div><div class="v" id="fx-sha">-</div>
+          <div class="k">Result Summary</div><div class="v" id="fx-summary">-</div>
+        </div>
+        <div class="err-box" id="fixture-error-box"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2><span>3. Individual C99/WASM32 Conformance Bitmask Checks (9 / 9)</span></h2>
+      <table>
+        <thead>
+          <tr><th>Bit</th><th>Mask</th><th>Invariant Checked Inside WASM32 Linear Memory</th><th>Status</th></tr>
+        </thead>
+        <tbody id="checks-tbody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><span>4. Exportable Machine-Readable Receipt</span></h2>
+      <pre id="receipt-preview"></pre>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PINNED_WASM_SHA256 = "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a";
+      const PINNED_WASM_B64 = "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C0GUwABBAGotAABBlMAAQQFqLQAAQQh0ckGUwABBAmotAABBEHRyQZTAAEEDai0AAEEYdHIiAhogAkGZ/I2uekYEQCAAQQFBB3RyIgAaC0EBQf8BcUH/AXEiAxogA0EBRkEARwR/QQEFIANBAkZBAEcLIgQaIANBAkYiBRpCCiIGGkIKIgcaQg8iCBogCCIGGiAEQQBHBH8gBUVBAEcFQQALQQBHBH8gBkIPUUEARwVBAAtBAEcEfyAHQgpRQQBHBUEACwRAIABBAUEIdHIiABoLQQAiARoCQANAIAFBFElFDQECQCAJQdgEaiABakHQwwAgAWotAABB/wFxIgs6AAAgCxogCUHYBGpBFCABampB6MMAIAFqLQAAQf8BcSILOgAAIAsaCyABIAFBAWohARoMAAsLQQAiARoCQANAIAFBIElFDQECQCAJQdgEakEoIAFqaiAJQbgCaiABai0AAEH/AXEiCzoAACALGgsgASABQQFqIQEaDAALCyAJQdgEakHIAGogAEH/AXFB/wFxQf8BcSILOgAAIAsaIAlB2ARqQckAaiAAQQh2Qf8BcUH/AXFB/wFxIgs6AAAgCxogCUHYBGpBygBqIABBEHZB/wFxQf8BcUH/AXEiCzoAACALGiAJQdgEakHLAGogAEEYdkH/AXFB/wFxQf8BcSILOgAAIAsaIAlB2ARqQcwAQYDEABAGIAAhCyAJQbAFaiQAIAsPIAlBsAVqJABBAA8LC+U9GABBgAgLMWxlYW5YTVNTIHJlZ2lzdHJhdGlvbiBwcm9vZiBvZiBwb3NzZXNzaW9uIHYxAAAAAAAAQcgICxROWbRIR7N5V4WIkgynj78mwLSVbABB4AgLIHMbPedvGqmU85B+zF1pxb/dM9CN4Ihd5JGnGB4MzIzqAEGACQvLCGEEQYBgCl85X/Mzc//////////////////////////+FGEDh1dfVH///////////////////////////////////////////xRhBD1XZgHGv1JjQAA2YQfeFGBjVzZhBD1XNGEEPVdfUmAgX/NbNBBhBD1Xfy/hmfBITJIASnFDaC/Ap9dhJgMeuFkSRfbbRv7YWJSXX1JGYCBSYFRfYEA3YJRfIF9g4BtgclJgfDVfUmA0NWBwG4BgElJgMDVgJFJ6GmxlYW5YTVNTOm4xODpoMzI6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YAEBYEA1YGAcYGAbkFUzYGAbX1JgVF9gFDdgaF+gYAEBYANVAFtgA1RgAlSAggOAYQQAEWEDlldQYQQAW19bgYEUYQPZV4KBAWAEAmAEAYFgaAKBVGBgG4FSYBQBgWABAVSBUmAgAYFgAgFUgVJgIAGQYAMBVJBSYAEBYQOYVluRAYCSFGED61eQYAJVYQP2VluQUF9gAlVfYANVWzZhBAFXX2EEI1Zbf///////////////////////////////////////////W19VYGgCX/NbX1/9AEGwGgvBCDNz//////////////////////////4UYQOHV19Uf///////////////////////////////////////////FGEEPVdmAca/UmNAADZhB94UYGNXNmEEPVc0YQQ9V19SYCBf81s0EGEEPVd/L+GZ8EhMkgBKcUNoL8Cn12EmAx64WRJF9ttG/thYlJdfUkZgIFJgVF9gQDdglF8gX2DgG2ByUmB8NV9SYDQ1YHAbgGASUmAwNWAkUnoabGVhblhNU1M6bjE4OmgzMjp3NHY3MlQxNDdgIBtgNlKQYFJSYHg1gGADGmAYG4FgAhpgEBsXgWABGmAIGxeQXxoXgGDgG2B2UmB6XyCAYHAccTMzMzMzMzMzMzMzMzMzMzMzM4FgAhyBFpEWAYBgBBwBcQ8PDw8PDw8PDw8PDw8PDw8PDxZxAQEBAQEBAQEBAQEBAQEBAQEBAmAOGmCTGGEEPVeCgheAX1JgAmDAG2AgUoBgUFJgAWDAG2BwUoBgoFJfYMBSZAEAAAAAF2DwUl9hARBSX19bgoFgAhwagGABHIEWkYNgjgE1g2BAFmEB4FeCYIAWYQHUV4JgQBZhAcdXYMhSgGDDU2A6YKAgW2B4UoBgc1NgOmBQIFtgKFKAYCNTYDpfIFuEYQEYAVJgAQGDYKABNYNgEBZhAixXgmAgFmECIFeCYBAWYQITV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBKgFSYAEBg2CyATWDYAQWYQJ4V4JgCBZhAmxXgmAEFmECX1dgyFKAYMNTYDpgoCBbYHhSgGBzU2A6YFAgW2AoUoBgI1NgOl8gW4RhATwBUmABAYNgxAE1g2ABFmECxFeCYAIWYQK4V4JgARZhAqtXYMhSgGDDU2A6YKAgW2B4UoBgc1NgOmBQIFtgKFKAYCNTYDpfIFuEYQFOAVJgAQGRUFCQYEgBkIBgSBhhAZBXUFBQYQU4YPAgkWQCAAAAABdfUmABW4FgARyAYMAbgmDgGxdgIFKRYAEWYBICkoNgKBhSkWA6GIJgEgJhBYwBYBKRN2BMXyCRYAEBgGAhGGEC81dQUGAwNRhgcBxhBD1XYANUgGAFAmAEATOBVWABAV81gVVgAQFgIDWBVWABAWBANYFVYAEBYGA1YEAcYEAbkFUzYGAbX1JgeF9gFDdgjF+gYAEBYANVAFtgA1RgAlSAggOAYQQAEWEDnldQYQQAW19bgYEUYQPrV4KBAWAFAmAEAYFgjAKBVGBgG4FSYBQBgWABAVSBUmAgAYFgAgFUgVJgIAGBYAMBVIFSYCABkGAEAVSQUmABAWEDoFZbkQGAkhRhA/1XkGACVWEECFZbkFBfYAJVX2ADVVs2YQQTV19hBDVWW3///////////////////////////////////////////1tfVWCMAl/zW19f/QBB+CILrwgzc//////////////////////////+FGEDf1dfVH///////////////////////////////////////////xRhBCtXZgHGv1JjQAA2YQe6FGBjVzZhBCtXNGEEK1dfUmAgX/NbNBBhBCtXfy/hmfBITJIASnFDaC/Ap9dhJgMeuFkSRfbbRv7YWJSXX1JGYCBSYFRfYEA3YJRfIF9g4BtgclJgWDVfUmA0NWBwG4BgElJgMDVgJFJ6GmxlYW5YTVNTOm4xODpoMzI6dzR2NzJUMTQ3YCAbYDZSkGBSUmBUNYBgAxpgGBuBYAIaYBAbF4FgARpgCBsXkF8aF4Bg4BtgdlJgel8ggGBwHHEzMzMzMzMzMzMzMzMzMzMzMzOBYAIcgRaRFgGAYAQcAXEPDw8PDw8PDw8PDw8PDw8PDw8WcQEBAQEBAQEBAQEBAQEBAQEBAQJgDhpgkxhhBCtXgoIXgF9SYAJgwBtgIFKAYFBSYAFgwBtgcFKAYKBSX2DAUmQBAAAAABdg8FJfYQEQUl9fW4KBYAIcGoBgARyBFpGDYGoBNYNgQBZhAeBXgmCAFmEB1FeCYEAWYQHHV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBGAFSYAEBg2B8ATWDYBAWYQIsV4JgIBZhAiBXgmAQFmECE1dgyFKAYMNTYDpgoCBbYHhSgGBzU2A6YFAgW2AoUoBgI1NgOl8gW4RhASoBUmABAYNgjgE1g2AEFmECeFeCYAgWYQJsV4JgBBZhAl9XYMhSgGDDU2A6YKAgW2B4UoBgc1NgOmBQIFtgKFKAYCNTYDpfIFuEYQE8AVJgAQGDYKABNYNgARZhAsRXgmACFmECuFeCYAEWYQKrV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBTgFSYAEBkVBQkGBIAZCAYEgYYQGQV1BQUGEFOGDwIJFkAgAAAAAXX1JgAVuBYAEcgGDAG4Jg4BsXYCBSkWABFmASApKDYCgYUpFgOhiCYBICYQVoAWASkTdgTF8gkWABAYBgIRhhAvNXUFBgMDUYYHAcYQQrV2ADVIBgBAJgBAEzgVVgAQFfNYFVYAEBYCA1gVVgAQFgQDVgYBxgYBuQVTNgYBtfUmBUX2AUN2BoX6BgAQFgA1UAW2ADVGACVICCA4BhBAARYQOWV1BhBABbX1uBgRRhA9lXgoEBYAQCYAQBgWBoAoFUYGAbgVJgFAGBYAEBVIFSYCABgWACAVSBUmAgAZBgAwFUkFJgAQFhA5hWW5EBgJIUYQPrV5BgAlVhA/ZWW5BQX2ACVV9gA1VbNmEEAVdfYQQjVlt///////////////////////////////////////////9bX1VgaAJf81tfX/0AQagrC5EKM3P//////////////////////////hRhBA1XX1SAf///////////////////////////////////////////FGEFDVeAf//////////////////////////////////////////+FGCzV2ABVGECAIERYHlXUGCAVlthAgCQAwFbYBGQYAGCAmABkF9bX4IRFWCnV4EBkIMChIMCkASRYAEBkZBgjFZbkJOQBJJQUFBgvVZbUGYBxr9SY0AAWzZhB94UYNZXNmEFDVc0YQUNV19SYCBf81s0EGEFDVdgeDVg4BxhBQ1Xfy/hmfBITJIASnFDaC/Ap9dhJgMeuFkSRfbbRv7YWJSXX1JGYCBSYFRfYEA3YJRfIF9g4BtgclJgfDVfUmA0NWBwG4BgElJgMDVgJFJ6GmxlYW5YTVNTOm4xODpoMzI6dzR2NzJUMTQ3YCAbYDZSkGBSUmB4NYBgAxpgGBuBYAIaYBAbF4FgARpgCBsXkF8aF4Bg4BtgdlJgel8ggGBwHHEzMzMzMzMzMzMzMzMzMzMzMzOBYAIcgRaRFgGAYAQcAXEPDw8PDw8PDw8PDw8PDw8PDw8WcQEBAQEBAQEBAQEBAQEBAQEBAQJgDhpgkxhhBQ1XgoIXgF9SYAJgwBtgIFKAYFBSYAFgwBtgcFKAYKBSX2DAUmQBAAAAABdg8FJfYQEQUl9fW4KBYAIcGoBgARyBFpGDYI4BNYNgQBZhAl1XgmCAFmECUVeCYEAWYQJEV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBGAFSYAEBg2CgATWDYBAWYQKpV4JgIBZhAp1XgmAQFmECkFdgyFKAYMNTYDpgoCBbYHhSgGBzU2A6YFAgW2AoUoBgI1NgOl8gW4RhASoBUmABAYNgsgE1g2AEFmEC9VeCYAgWYQLpV4JgBBZhAtxXYMhSgGDDU2A6YKAgW2B4UoBgc1NgOmBQIFtgKFKAYCNTYDpfIFuEYQE8AVJgAQGDYMQBNYNgARZhA0FXgmACFmEDNVeCYAEWYQMoV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBTgFSYAEBkVBQkGBIAZCAYEgYYQINV1BQUGEFOGDwIJFkAgAAAAAXX1JgAVuBYAEcgGDAG4Jg4BsXYCBSkWABFmASApKDYCgYUpFgOhiCYBICYQWMAWASkTdgTF8gkWABAYBgIRhhA3BXUFBgMDUYYHAcYQUNV2ABVGABAWABVWADVIBgBQJgBAEzgVVgAQFfNYFVYAEBYCA1gVVgAQFgQDWBVWABAWBgNWBAHGBAG5BVM2BgG19SYHhfYBQ3YIxfoGABAWADVQBbYANUYAJUgIIDgGEEABFhBCRXUGEEAFtfW4GBFGEEcVeCgQFgBQJgBAGBYIwCgVRgYBuBUmAUAYFgAQFUgVJgIAGBYAIBVIFSYCABgWADAVSBUmAgAZBgBAFUkFJgAQFhBCZWW5EBgJIUYQSDV5BgAlVhBI5WW5BQX2ACVV9gA1VbNmEE31dfVGABVIF///////////////////////////////////////////4RFWEEzFdhAgCCggERYQTUV1tQUF9hBQFWWwFhAgCQA2EFAVZbf///////////////////////////////////////////W19VX2ABVWCMAl/zW19f/QBBwDUL+wkzc//////////////////////////+FGEEA1dfVIB///////////////////////////////////////////8UYQT3V4B///////////////////////////////////////////4UYLFXYAFUYAKBEWB4V1BgflZbYAKQAwFbYBGQYAGCAmABkF9bX4IRFWClV4EBkIMChIMCkASRYAEBkZBgilZbkJOQBJJQUFBgu1ZbUGYBxr9SY0AAWzZhB7oUYNRXNmEE91c0YQT3V19SYCBf81s0EGEE91dgVDVg4BxhBPdXfy/hmfBITJIASnFDaC/Ap9dhJgMeuFkSRfbbRv7YWJSXX1JGYCBSYFRfYEA3YJRfIF9g4BtgclJgWDVfUmA0NWBwG4BgElJgMDVgJFJ6GmxlYW5YTVNTOm4xODpoMzI6dzR2NzJUMTQ3YCAbYDZSkGBSUmBUNYBgAxpgGBuBYAIaYBAbF4FgARpgCBsXkF8aF4Bg4BtgdlJgel8ggGBwHHEzMzMzMzMzMzMzMzMzMzMzMzOBYAIcgRaRFgGAYAQcAXEPDw8PDw8PDw8PDw8PDw8PDw8WcQEBAQEBAQEBAQEBAQEBAQEBAQJgDhpgkxhhBPdXgoIXgF9SYAJgwBtgIFKAYFBSYAFgwBtgcFKAYKBSX2DAUmQBAAAAABdg8FJfYQEQUl9fW4KBYAIcGoBgARyBFpGDYGoBNYNgQBZhAltXgmCAFmECT1eCYEAWYQJCV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBGAFSYAEBg2B8ATWDYBAWYQKnV4JgIBZhAptXgmAQFmECjldgyFKAYMNTYDpgoCBbYHhSgGBzU2A6YFAgW2AoUoBgI1NgOl8gW4RhASoBUmABAYNgjgE1g2AEFmEC81eCYAgWYQLnV4JgBBZhAtpXYMhSgGDDU2A6YKAgW2B4UoBgc1NgOmBQIFtgKFKAYCNTYDpfIFuEYQE8AVJgAQGDYKABNYNgARZhAz9XgmACFmEDM1eCYAEWYQMmV2DIUoBgw1NgOmCgIFtgeFKAYHNTYDpgUCBbYChSgGAjU2A6XyBbhGEBTgFSYAEBkVBQkGBIAZCAYEgYYQILV1BQUGEFOGDwIJFkAgAAAAAXX1JgAVuBYAEcgGDAG4Jg4BsXYCBSkWABFmASApKDYCgYUpFgOhiCYBICYQVoAWASkTdgTF8gkWABAYBgIRhhA25XUFBgMDUYYHAcYQT3V2ABVGABAWABVWADVIBgBAJgBAEzgVVgAQFfNYFVYAEBYCA1gVVgAQFgQDVgYBxgYBuQVTNgYBtfUmBUX2AUN2BoX6BgAQFgA1UAW2ADVGACVICCA4BhBAARYQQaV1BhBABbX1uBgRRhBF1XgoEBYAQCYAQBgWBoAoFUYGAbgVJgFAGBYAEBVIFSYCABgWACAVSBUmAgAZBgAwFUkFJgAQFhBBxWW5EBgJIUYQRvV5BgAlVhBHpWW5BQX2ACVV9gA1VbNmEEyVdfVGABVIF///////////////////////////////////////////4RFWEEt1dgAoKCARFhBL9XW1BQX2EE61ZbAWACkANhBOtWW3///////////////////////////////////////////1tfVV9gAVVgaAJf81tfX/0AQcA/CzCWvNyWj2keAhdkZSvhEVsPSK0OMsz1hvEWkWJFzSCcEZtAZ7/lbWF0j3Cf1hk5rfgAQfA/CyQY4IutABYfj+Ka1WR5kiomXl0xQySNQGq8Ocu80XZLPoimj2EAQZTAAAsEGX7DpQBBmMAAC8ABAQAAAAAAAACCgAAAAAAAAIqAAAAAAACAAIAAgAAAAICLgAAAAAAAAAEAAIAAAAAAgYAAgAAAAIAJgAAAAAAAgIoAAAAAAAAAiAAAAAAAAAAJgACAAAAAAAoAAIAAAAAAi4AAgAAAAACLAAAAAAAAgImAAAAAAACAA4AAAAAAAIACgAAAAAAAgIAAAAAAAACACoAAAAAAAAAKAACAAAAAgIGAAIAAAACAgIAAAAAAAIABAACAAAAAAAiAAIAAAACAAEHYwQALZAAAAAABAAAAPgAAABwAAAAbAAAAJAAAACwAAAAGAAAANwAAABQAAAADAAAACgAAACsAAAAZAAAAJwAAACkAAAAtAAAADwAAABUAAAAIAAAAEgAAAAIAAAA9AAAAOAAAAA4AAAAAQcDCAAtkAAAAAAoAAAAUAAAABQAAAA8AAAAQAAAAAQAAAAsAAAAVAAAABgAAAAcAAAARAAAAAgAAAAwAAAAWAAAAFwAAAAgAAAASAAAAAwAAAA0AAAAOAAAAGAAAAAkAAAATAAAABAAAAABBqMMACyAv4ZnwSEySAEpxQ2gvwKfXYSYDHrhZEkX220b+2FiUlwBByMMACwcBxr9SY0AAAEGgxAALIMXSRgGG9yM8kn59stzHA8DlALZTyoInO3v62ARdhaRwAEHAxAALIC/hmfBITJIASnFDaC/Ap9dhJgMeuFkSRfbbRv7YWJSXAEHgxAALFAAAkFfDcW1d6PgMkiK0oHlQAISDAEH4xAALFAAA3GUi4O4KPeRrzDlCP9LrC4SDAEGQxQALIKHXUdzisEa6gajYD6Tl7NTTL+uUmaZfunJM79iGl85MAEGwxQALLWxlYW5YTVNTIHJlZ2lzdHJhdGlvbiBwcm9vZiBvZiBwb3NzZXNzaW9uIHYxAADpAQRuYW1lAeEBDgATcGxhdGZvcm1fbWFpbl9iZWdpbgERcGxhdGZvcm1fbWFpbl9lbmQCBnJvdGw2NAMJbG9hZF9sZTY0BApzdG9yZV9sZTY0BQxrZWNjYWtfZjE2MDAGCWtlY2NhazI1NgcGbWVtX2VxCA5kZXJpdmVfY3JlYXRlMgkNc2Nhbl9ieXRlY29kZQoQZ2V0X3ZhbF9hZGRyX3B0cgsQZ2V0X2JsZF9hZGRyX3B0cgwUZ2V0X3N1aXRlX2RpZ2VzdF9wdHINHXJ1bl9laXA4NDgzX2NvbmZvcm1hbmNlX3N1aXRlAF0KLnpjYy5wcm92ZXsiY29tcGlsZXIiOiJ6Y2Mtb21lZ2EiLCJwcm92ZSI6IlpDQy1QUk9WRS0xMS4uMzAiLCJzaW1kMTI4Ijp0cnVlLCJxdWFkX2lzYSI6dHJ1ZX0=";
+      const EXPECTED = {
+        mask: 511,
+        validator_addr: "0x00009057c3716d5de8f80c9222b4a07950008483",
+        builder_addr: "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+        suite_digest: "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+      };
+
+      const BIT_DESCRIPTIONS = [
+        "Keccak-256('') and POP_DOMAIN ('leanXMSS registration proof of possession v1') parity",
+        "EIP-7997 CREATE2 address derivation for EELS #4183 validator (0x00009057...8483)",
+        "EIP-7997 CREATE2 address derivation for EELS #4183 builder (0x0000dc65...8483)",
+        "Initcode[10:] byte-for-byte match against pinned validator & builder runtime .bin",
+        "EELS #4183 devnet-1 runtime bytecode invariants (fee=5e14, no leaf-0 guard, no 0xfe excess)",
+        "Devnet-0 bytecode lag detection (leaf-0 guard + 0xfe pre-fork excess in sys-asm#60 / geth#36363)",
+        "EIP-7685 0x05 (141 B) / 0x06 (105 B) wire layout & chainId=1 PoP message hash",
+        "Non-zero little-endian leaf index decode (proof[1] == 0xa5c37e19)",
+        "CL consensus-specs#5990 state transition model (0x01 cred acceptance + resubmission asymmetry)"
+      ];
+
+      const MAX_WASM_BYTES = 512 * 1024;
+      const MAX_FIXTURE_BYTES = 1024 * 1024;
+
+      // Pure-JS BigInt Keccak-256 (independent from WASM binary for local fixture verification)
+      const K_RC = [
+        0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
+        0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+        0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
+        0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
+        0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
+        0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
+      ];
+      const K_RHO = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14];
+      const K_PI  = [0, 10, 20, 5, 15, 16, 1, 11, 21, 6, 7, 17, 2, 12, 22, 23, 8, 18, 3, 13, 14, 24, 9, 19, 4];
+      const M64 = 0xffffffffffffffffn;
+
+      function rotl64(x, n) {
+        const k = BigInt(n % 64);
+        if (k === 0n) return x;
+        return ((x << k) | (x >> (64n - k))) & M64;
+      }
+
+      function keccakF1600(s) {
+        for (const rc of K_RC) {
+          const c = new Array(5);
+          for (let x = 0; x < 5; x++) c[x] = s[x] ^ s[x + 5] ^ s[x + 10] ^ s[x + 15] ^ s[x + 20];
+          const d = new Array(5);
+          for (let x = 0; x < 5; x++) d[x] = c[(x + 4) % 5] ^ rotl64(c[(x + 1) % 5], 1);
+          for (let i = 0; i < 25; i++) s[i] ^= d[i % 5];
+          const b = new Array(25).fill(0n);
+          for (let i = 0; i < 25; i++) b[K_PI[i]] = rotl64(s[i], K_RHO[i]);
+          for (let y = 0; y < 25; y += 5) {
+            for (let x = 0; x < 5; x++) {
+              s[y + x] = b[y + x] ^ ((~b[y + ((x + 1) % 5)] & M64) & b[y + ((x + 2) % 5)]);
+            }
+          }
+          s[0] ^= rc;
+        }
+      }
+
+      function keccak256(bytes) {
+        const rate = 136;
+        const padLen = Math.ceil((bytes.length + 1) / rate) * rate;
+        const padded = new Uint8Array(padLen);
+        padded.set(bytes);
+        padded[bytes.length] = 0x01;
+        padded[padLen - 1] |= 0x80;
+        const state = new Array(25).fill(0n);
+        for (let off = 0; off < padLen; off += rate) {
+          for (let i = 0; i < 17; i++) {
+            let v = 0n;
+            for (let j = 0; j < 8; j++) v |= BigInt(padded[off + i * 8 + j]) << BigInt(8 * j);
+            state[i] ^= v;
+          }
+          keccakF1600(state);
+        }
+        const out = new Uint8Array(32);
+        for (let i = 0; i < 4; i++) {
+          for (let j = 0; j < 8; j++) out[i * 8 + j] = Number((state[i] >> BigInt(8 * j)) & 0xffn);
+        }
+        return out;
+      }
+
+      function toHex(u8, prefix = true) {
+        let s = "";
+        for (let i = 0; i < u8.length; i++) s += u8[i].toString(16).padStart(2, "0");
+        return prefix ? ("0x" + s) : s;
+      }
+
+      function fromHex(hexStr) {
+        const s = hexStr.trim().replace(/^0x/i, "");
+        if (s.length === 0 || s.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(s)) {
+          throw new Error("Invalid hex string");
+        }
+        const out = new Uint8Array(s.length / 2);
+        for (let i = 0; i < out.length; i++) out[i] = parseInt(s.slice(i * 2, i * 2 + 2), 16);
+        return out;
+      }
+
+      async function sha256Hex(u8) {
+        const buf = await crypto.subtle.digest("SHA-256", u8);
+        return toHex(new Uint8Array(buf), false);
+      }
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function scanLeaf0Guard(code) {
+        const ops = [];
+        let pc = 0;
+        while (pc < code.length) {
+          const op = code[pc];
+          if (op >= 0x60 && op <= 0x7f) {
+            const n = op - 0x5f;
+            ops.push({ pc, op, imm: code.slice(pc + 1, pc + 1 + n) });
+            pc += 1 + n;
+          } else {
+            ops.push({ pc, op, imm: new Uint8Array(0) });
+            pc += 1;
+          }
+        }
+        for (let i = 0; i + 3 < ops.length; i++) {
+          if (ops[i].op === 0x60 && ops[i + 1].op === 0x35 &&
+              ops[i + 2].op === 0x60 && ops[i + 2].imm.length === 1 && ops[i + 2].imm[0] === 0xe0 &&
+              ops[i + 3].op === 0x1c) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      let lastReceipt = null;
+      let lastFixtureResult = null;
+
+      function renderReceipt() {
+        document.getElementById("receipt-preview").textContent = JSON.stringify(lastReceipt, null, 2);
+      }
+
+      function renderChecks(mask) {
+        const tbody = document.getElementById("checks-tbody");
+        tbody.textContent = "";
+        for (let bit = 0; bit < BIT_DESCRIPTIONS.length; bit++) {
+          const ok = ((mask >>> bit) & 1) === 1;
+          const tr = document.createElement("tr");
+          const tdBit = document.createElement("td");
+          tdBit.style.fontFamily = "var(--mono)";
+          tdBit.textContent = String(bit);
+          const tdMask = document.createElement("td");
+          tdMask.style.fontFamily = "var(--mono)";
+          tdMask.textContent = "0x" + (1 << bit).toString(16).padStart(3, "0");
+          const tdDesc = document.createElement("td");
+          tdDesc.textContent = BIT_DESCRIPTIONS[bit];
+          const tdStat = document.createElement("td");
+          const span = document.createElement("span");
+          span.className = "pill " + (ok ? "pass" : "fail");
+          span.textContent = ok ? "PASS" : "FAIL";
+          tdStat.appendChild(span);
+          tr.append(tdBit, tdMask, tdDesc, tdStat);
+          tbody.appendChild(tr);
+        }
+      }
+
+      async function verifyWasmBytes(bytes, sourceLabel = "bundled:eip8483_conformance.wasm") {
+        const errBox = document.getElementById("wasm-error-box");
+        const pill = document.getElementById("wasm-status-pill");
+        const badge = document.getElementById("overall-badge");
+        errBox.classList.remove("visible");
+        errBox.textContent = "";
+        try {
+          if (!(bytes instanceof Uint8Array)) throw new Error("Expected Uint8Array WASM buffer");
+          if (bytes.length < 8 || bytes.length > MAX_WASM_BYTES) {
+            throw new Error(`Invalid WASM length (${bytes.length} bytes; allowed 8..${MAX_WASM_BYTES})`);
+          }
+          if (bytes[0] !== 0x00 || bytes[1] !== 0x61 || bytes[2] !== 0x73 || bytes[3] !== 0x6d) {
+            throw new Error("Invalid WASM magic header");
+          }
+          const wasmSha = await sha256Hex(bytes);
+          const mod = await WebAssembly.compile(bytes);
+          const imports = WebAssembly.Module.imports(mod);
+          if (imports.length !== 0) {
+            throw new Error(`Unexpected WASM imports: ${JSON.stringify(imports)}`);
+          }
+          const exportsList = WebAssembly.Module.exports(mod).map(e => e.name);
+          for (const req of ["memory", "run_eip8483_conformance_suite", "get_val_addr_ptr", "get_bld_addr_ptr", "get_suite_digest_ptr"]) {
+            if (!exportsList.includes(req)) throw new Error(`Missing required export: ${req}`);
+          }
+          const inst = await WebAssembly.instantiate(mod, {});
+          const ex = inst.exports;
+          const t0 = performance.now();
+          const mask = ex.run_eip8483_conformance_suite() >>> 0;
+          const dtMs = Number((performance.now() - t0).toFixed(3));
+          const mem = new Uint8Array(ex.memory.buffer);
+          const valPtr = ex.get_val_addr_ptr() >>> 0;
+          const bldPtr = ex.get_bld_addr_ptr() >>> 0;
+          const digPtr = ex.get_suite_digest_ptr() >>> 0;
+          const valAddr = toHex(mem.slice(valPtr, valPtr + 20), true);
+          const bldAddr = toHex(mem.slice(bldPtr, bldPtr + 20), true);
+          const suiteDigest = toHex(mem.slice(digPtr, digPtr + 32), true);
+          const heapUsed = (performance && performance.memory && typeof performance.memory.usedJSHeapSize === "number")
+            ? performance.memory.usedJSHeapSize
+            : null;
+
+          const deterministicMatch = (
+            mask === EXPECTED.mask &&
+            valAddr === EXPECTED.validator_addr &&
+            bldAddr === EXPECTED.builder_addr &&
+            suiteDigest === EXPECTED.suite_digest
+          );
+          const shaMatchesPinned = (wasmSha === PINNED_WASM_SHA256);
+
+          document.getElementById("out-wasm-sha").textContent = wasmSha + (shaMatchesPinned ? " (MATCH)" : " (DIFFERS FROM PINNED)");
+          document.getElementById("out-wasm-size").textContent = `${bytes.length} bytes`;
+          document.getElementById("out-wasm-imports").textContent = "0 imports (freestanding)";
+          document.getElementById("out-mask").textContent = `${mask} / 511 (0x${mask.toString(16)})`;
+          document.getElementById("out-val-addr").textContent = valAddr;
+          document.getElementById("out-bld-addr").textContent = bldAddr;
+          document.getElementById("out-suite-digest").textContent = suiteDigest;
+          document.getElementById("out-exec-ms").textContent = `${dtMs} ms`;
+          document.getElementById("out-heap").textContent = heapUsed !== null ? `${heapUsed} bytes` : "UNAVAILABLE_IN_ENGINE";
+
+          renderChecks(mask);
+          const pass = deterministicMatch && (sourceLabel.startsWith("bundled:") ? shaMatchesPinned : true);
+          pill.className = "pill " + (pass ? "pass" : "fail");
+          pill.textContent = pass ? "PASS" : "FAIL";
+          badge.className = "badge " + (pass ? "ok" : "");
+          badge.textContent = pass ? "WASM32 Verified (9/9)" : "Verification Mismatch";
+
+          lastReceipt = {
+            schema: "ethereum-pq-conformance.browser_receipt.v1",
+            generated_at_utc: new Date().toISOString(),
+            scope_note: "Browser WASM32 + pure-JS fixture receipt only; CLI SHA256SUMS and Ed25519 signature checks are separate.",
+            source: sourceLabel,
+            wasm_bytes: bytes.length,
+            wasm_sha256: wasmSha,
+            pinned_wasm_sha256: PINNED_WASM_SHA256,
+            matches_pinned_wasm_sha256: shaMatchesPinned,
+            wasm_imports: imports,
+            wasm_exports: exportsList,
+            execution_ms: dtMs,
+            js_heap_used_bytes: heapUsed,
+            output: {
+              mask,
+              expected_mask: EXPECTED.mask,
+              pass: deterministicMatch,
+              validator_addr: valAddr,
+              builder_addr: bldAddr,
+              suite_digest: suiteDigest
+            },
+            bit_checks: BIT_DESCRIPTIONS.map((desc, bit) => ({
+              bit,
+              description: desc,
+              pass: ((mask >>> bit) & 1) === 1
+            })),
+            local_fixture_inspection: lastFixtureResult
+          };
+          renderReceipt();
+          return lastReceipt;
+        } catch (err) {
+          pill.className = "pill fail";
+          pill.textContent = "REJECTED";
+          errBox.textContent = `WASM REJECTED: ${err && err.message ? err.message : String(err)}`;
+          errBox.classList.add("visible");
+          throw err;
+        }
+      }
+
+      async function inspectFixtureData(u8, filename) {
+        const errBox = document.getElementById("fixture-error-box");
+        const pill = document.getElementById("fixture-status-pill");
+        errBox.classList.remove("visible");
+        errBox.textContent = "";
+        try {
+          if (!u8 || u8.length === 0 || u8.length > MAX_FIXTURE_BYTES) {
+            throw new Error(`Invalid fixture size ${u8 ? u8.length : 0} bytes (allowed 1..${MAX_FIXTURE_BYTES})`);
+          }
+          const fileSha = await sha256Hex(u8);
+          let kind = "unknown";
+          let summary = "";
+
+          if (filename.toLowerCase().endsWith(".json")) {
+            const txt = new TextDecoder("utf-8", { fatal: true }).decode(u8);
+            const obj = JSON.parse(txt);
+            if (obj && typeof obj.factory === "string" && typeof obj.salt === "string" && typeof obj.initcode === "string") {
+              kind = "eip7997_factory_deploy_json";
+              const factoryBytes = fromHex(obj.factory);
+              const saltBytes = fromHex(obj.salt);
+              const initBytes = fromHex(obj.initcode);
+              if (factoryBytes.length !== 20 || saltBytes.length !== 32) {
+                throw new Error("Invalid CREATE2 factory/salt lengths");
+              }
+              const initHash = keccak256(initBytes);
+              const pre = new Uint8Array(85);
+              pre[0] = 0xff;
+              pre.set(factoryBytes, 1);
+              pre.set(saltBytes, 21);
+              pre.set(initHash, 53);
+              const derivedAddr = toHex(keccak256(pre).slice(12), true);
+              const leaf0 = scanLeaf0Guard(initBytes.slice(10));
+              summary = `CREATE2=${derivedAddr}, initcode=${initBytes.length}B, leaf0_guard=${leaf0}`;
+            } else if (obj && Array.isArray(obj.proofs)) {
+              kind = "leanxmss_pop_json";
+              const leaves = obj.proofs.map(p => {
+                const b = fromHex(p.signature).slice(0, 4);
+                const val = (b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)) >>> 0;
+                return "0x" + val.toString(16);
+              });
+              summary = `proofs=${leaves.length}, leaves_le=${JSON.stringify(leaves)}`;
+            } else {
+              throw new Error("Unrecognized JSON fixture schema (expected factory/salt/initcode or proofs)");
+            }
+          } else if (filename.toLowerCase().endsWith(".hex")) {
+            const txt = new TextDecoder("utf-8", { fatal: true }).decode(u8);
+            const code = fromHex(txt);
+            kind = "evm_bytecode_hex";
+            const rawSha = await sha256Hex(code);
+            summary = `decoded=${code.length}B, raw_sha256=${rawSha}, leaf0_guard=${scanLeaf0Guard(code)}`;
+          } else if (filename.toLowerCase().endsWith(".bin")) {
+            kind = "evm_bytecode_bin";
+            summary = `runtime=${u8.length}B, leaf0_guard=${scanLeaf0Guard(u8)}`;
+          } else {
+            throw new Error("Unsupported extension (expected .json, .hex, or .bin)");
+          }
+
+          lastFixtureResult = { filename, kind, bytes: u8.length, sha256: fileSha, summary, valid: true };
+          document.getElementById("fx-name").textContent = filename;
+          document.getElementById("fx-kind").textContent = kind;
+          document.getElementById("fx-bytes").textContent = String(u8.length);
+          document.getElementById("fx-sha").textContent = fileSha;
+          document.getElementById("fx-summary").textContent = summary;
+          pill.className = "pill pass";
+          pill.textContent = "VERIFIED";
+          if (lastReceipt) {
+            lastReceipt.local_fixture_inspection = lastFixtureResult;
+            renderReceipt();
+          }
+          return lastFixtureResult;
+        } catch (err) {
+          pill.className = "pill fail";
+          pill.textContent = "REJECTED";
+          document.getElementById("fx-name").textContent = filename || "-";
+          document.getElementById("fx-kind").textContent = "rejected";
+          document.getElementById("fx-summary").textContent = "-";
+          errBox.textContent = `FIXTURE REJECTED: ${err && err.message ? err.message : String(err)}`;
+          errBox.classList.add("visible");
+          throw err;
+        }
+      }
+
+      async function runBundled() {
+        const bytes = b64ToBytes(PINNED_WASM_B64);
+        return await verifyWasmBytes(bytes, "bundled:eip8483_conformance.wasm");
+      }
+
+      document.getElementById("run-wasm-btn").addEventListener("click", () => {
+        runBundled().catch(() => {});
+      });
+
+      document.getElementById("wasm-file-input").addEventListener("change", async (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > MAX_WASM_BYTES) throw new Error(`File exceeds ${MAX_WASM_BYTES} bytes`);
+          const buf = new Uint8Array(await f.arrayBuffer());
+          await verifyWasmBytes(buf, `local:${f.name}`);
+        } catch (_e) {}
+      });
+
+      document.getElementById("fixture-file-input").addEventListener("change", async (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > MAX_FIXTURE_BYTES) throw new Error(`File exceeds ${MAX_FIXTURE_BYTES} bytes`);
+          const buf = new Uint8Array(await f.arrayBuffer());
+          await inspectFixtureData(buf, f.name);
+        } catch (_e) {}
+      });
+
+      document.getElementById("export-receipt-btn").addEventListener("click", () => {
+        if (!lastReceipt) return;
+        const blob = new Blob([JSON.stringify(lastReceipt, null, 2) + "\n"], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "eip8483-browser-receipt.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      window.__APODEIXIS_STUDIO__ = {
+        runBundled,
+        verifyWasmBytes,
+        inspectFixtureText: (txt, name) => inspectFixtureData(new TextEncoder().encode(txt), name),
+        inspectFixtureBytes: (u8, name) => inspectFixtureData(u8, name),
+        getLastReceipt: () => lastReceipt
+      };
+
+      window.addEventListener("DOMContentLoaded", () => {
+        runBundled().catch(() => {});
+      });
+    })();
+  </script>
+</body>
+</html>

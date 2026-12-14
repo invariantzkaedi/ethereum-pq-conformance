@@ -1,0 +1,103 @@
+{
+  "schema": "ethereum-pq-conformance.g04_independent_comparison.v1",
+  "generated_at_utc": "2026-12-14T07:47:52Z",
+  "shared_implementation_dependencies_disclosure": {
+    "compiler_parity_targets": [
+      "zcc_wasm32",
+      "gcc_c99",
+      "clang_c99",
+      "zcc_win64"
+    ],
+    "shared_source": [
+      "src/eip8483_conformance.c",
+      "src/eip8483_pinned_vectors.h"
+    ],
+    "epistemic_note": "Agreement across ZCC WASM32, ZCC Win64, GCC, and Clang proves deterministic cross-compiler translation of the same C99 implementation; it is NOT treated as independent algorithmic validation.",
+    "independent_algorithmic_implementations": [
+      "src/eip8483_conformance.py (independent Python Keccak-256 + CREATE2 + EVM push scanner over raw fixture files)",
+      "browser/studio.html pure-JS BigInt Keccak-256 + CREATE2 + EVM scanner (verified in G05 across Chromium/Firefox/WebKit)",
+      "Foundry cast oracle (keccak + create2)",
+      "OpenSSL CLI SHA-256 oracle"
+    ]
+  },
+  "compiler_parity_c99": {
+    "zcc_wasm32_node": {
+      "runtime": "Node.js v26.13.1",
+      "wasm_sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
+      "output": {
+        "mask": 511,
+        "expected_mask": 511,
+        "pass": true,
+        "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+        "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+        "suite_digest": "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+      },
+      "matches_expected": true
+    },
+    "gcc_c99": {
+      "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "output": {
+        "mask": 511,
+        "expected_mask": 511,
+        "pass": true,
+        "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+        "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+        "suite_digest": "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+      },
+      "matches_expected": true
+    },
+    "clang_c99": {
+      "version": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "output": {
+        "mask": 511,
+        "expected_mask": 511,
+        "pass": true,
+        "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+        "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+        "suite_digest": "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+      },
+      "matches_expected": true
+    },
+    "zcc_win64_native": {
+      "version": "zcc (ZKAEDI Sovereign C99/Rust/WASM32/Win64-PE32+ Compiler) v4.0.0-WIN64-NATIVE",
+      "zcc_sha256": "26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246",
+      "output": {
+        "mask": 511,
+        "expected_mask": 511,
+        "pass": true,
+        "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+        "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+        "suite_digest": "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+      },
+      "matches_expected": true
+    }
+  },
+  "independent_python_reference": {
+    "python_version": "3.12.10",
+    "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+    "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+    "eels_4183_sha256": {
+      "validator_bin": "3f1703ed073741858fdb0390262f29f3060316b65aa64c027369196ca8f90597",
+      "builder_bin": "a8f2d9393cdbe5c001809d719234232474f557e1fb1b7d47c183a62ba6dc1a69"
+    },
+    "sys_asm_60_devnet0_sha256": {
+      "validator": "207e4854ac2d0bfd4750722eaaec8485712f5dd369f91812ef84e5542aea524b",
+      "builder": "025ef80bd6c59b9983b57cf85f280a13340e52db5ac766b9bd08148e1c17b9f5"
+    },
+    "matches_expected": true
+  },
+  "external_oracles": {
+    "foundry_cast": {
+      "version": "cast Version: 1.9.0",
+      "keccak_empty": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "create2": {
+        "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+        "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483"
+      },
+      "matches_expected": true
+    },
+    "openssl": "NOT_ON_PATH"
+  },
+  "cross_implementation_agreement": true,
+  "verdict": "PASS"
+}

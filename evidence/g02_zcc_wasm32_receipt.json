@@ -1,0 +1,137 @@
+{
+  "schema": "ethereum-pq-conformance.g02_zcc_wasm32.v1",
+  "generated_at_utc": "2026-12-14T07:46:37Z",
+  "compiler": {
+    "name": "zcc",
+    "version": "zcc (ZKAEDI Sovereign C99/Rust/WASM32/Win64-PE32+ Compiler) v4.0.0-WIN64-NATIVE",
+    "repository_revision": "3a98693d306f6e83eb480f58ce8f6894ac470c67",
+    "binary_sha256": "26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246",
+    "flags": [
+      "--target=wasm32",
+      "-DNO_STDIO_MAIN",
+      "-Isrc",
+      "src/eip8483_conformance.c",
+      "-o",
+      "browser/eip8483_conformance.wasm"
+    ]
+  },
+  "source": {
+    "path": "src/eip8483_conformance.c",
+    "sha256": "d1e19f7acbaec763ca321899aba08de47e5aa21c35a81a5f85f0e2021ea9a121"
+  },
+  "wasm32_binary": {
+    "path": "browser/eip8483_conformance.wasm",
+    "bytes": 13301,
+    "sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
+    "deterministic_rebuild_sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
+    "deterministic_rebuild_identical": true,
+    "leb128_audit": {
+      "file": "eip8483_conformance.wasm",
+      "bytes": 13301,
+      "sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
+      "version": 1,
+      "section_count": 11,
+      "sections": [
+        {
+          "id": 1,
+          "name": "type",
+          "bytes": 61
+        },
+        {
+          "id": 3,
+          "name": "function",
+          "bytes": 15
+        },
+        {
+          "id": 4,
+          "name": "table",
+          "bytes": 4
+        },
+        {
+          "id": 5,
+          "name": "memory",
+          "bytes": 3
+        },
+        {
+          "id": 6,
+          "name": "global",
+          "bytes": 15
+        },
+        {
+          "id": 7,
+          "name": "export",
+          "bytes": 103
+        },
+        {
+          "id": 9,
+          "name": "element",
+          "bytes": 20
+        },
+        {
+          "id": 10,
+          "name": "code",
+          "bytes": 4812
+        },
+        {
+          "id": 11,
+          "name": "data",
+          "bytes": 7909
+        },
+        {
+          "id": 0,
+          "name": "custom",
+          "bytes": 233
+        },
+        {
+          "id": 0,
+          "name": "custom",
+          "bytes": 93
+        }
+      ],
+      "import_count": 0,
+      "imports": [],
+      "export_count": 5,
+      "exports": [
+        {
+          "name": "get_val_addr_ptr",
+          "kind": "func",
+          "index": 10
+        },
+        {
+          "name": "get_bld_addr_ptr",
+          "kind": "func",
+          "index": 11
+        },
+        {
+          "name": "get_suite_digest_ptr",
+          "kind": "func",
+          "index": 12
+        },
+        {
+          "name": "run_eip8483_conformance_suite",
+          "kind": "func",
+          "index": 13
+        },
+        {
+          "name": "memory",
+          "kind": "memory",
+          "index": 0
+        }
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "node_runtime_verification": {
+    "node_version": "v26.13.1",
+    "output": {
+      "mask": 511,
+      "expected_mask": 511,
+      "pass": true,
+      "validator_addr": "0x00009057c3716d5de8f80c9222b4a07950008483",
+      "builder_addr": "0x0000dc6522e0ee0a3de46bcc39423fd2eb0b8483",
+      "suite_digest": "0x80b2d5cb61348e8faff643132869ae3a77ffcc6f117367de07cfe6b3e9ada152"
+    },
+    "matches_expected_outputs": true
+  },
+  "verdict": "PASS"
+}

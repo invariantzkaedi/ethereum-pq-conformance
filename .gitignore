@@ -4,5 +4,6 @@ __pycache__/
 .pytest_cache/
 *.exe
 *.wasm
+!browser/eip8483_conformance.wasm
 *.o
 *.obj
