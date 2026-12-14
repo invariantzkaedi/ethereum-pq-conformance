@@ -160,13 +160,29 @@ def run_browsers() -> dict:
                     fx_hex = page.evaluate("async (t) => await window.__APODEIXIS_STUDIO__.inspectFixtureText(t, 'sys_asm_60_validator_main.hex')", hex_fx)
                     fx_pop = page.evaluate("async (t) => await window.__APODEIXIS_STUDIO__.inspectFixtureText(t, 'leanxmss_pop_chain_1.json')", pop_fx)
 
-                    if fx_val["details"]["derived_address"] != exp_py["validator_addr"] or fx_val["details"]["leaf0_guard"] is not False:
+                    expected_leaves_json = json.dumps(exp_py["leanxmss_pop_chain_1_leaves_le"], separators=(",", ":"))
+                    if (
+                        not fx_val.get("valid")
+                        or f"CREATE2={exp_py['validator_addr']}" not in fx_val.get("summary", "")
+                        or "leaf0_guard=false" not in fx_val.get("summary", "")
+                    ):
                         fail(f"{name}: JS CREATE2 validator mismatch: {fx_val}")
-                    if fx_bld["details"]["derived_address"] != exp_py["builder_addr"] or fx_bld["details"]["leaf0_guard"] is not False:
+                    if (
+                        not fx_bld.get("valid")
+                        or f"CREATE2={exp_py['builder_addr']}" not in fx_bld.get("summary", "")
+                        or "leaf0_guard=false" not in fx_bld.get("summary", "")
+                    ):
                         fail(f"{name}: JS CREATE2 builder mismatch: {fx_bld}")
-                    if fx_hex["details"]["raw_sha256"] != exp_py["sys_asm_60_devnet0_sha256"]["validator"] or fx_hex["details"]["leaf0_guard"] is not True:
+                    if (
+                        not fx_hex.get("valid")
+                        or f"raw_sha256={exp_py['sys_asm_60_devnet0_sha256']['validator']}" not in fx_hex.get("summary", "")
+                        or "leaf0_guard=true" not in fx_hex.get("summary", "")
+                    ):
                         fail(f"{name}: JS hex/leaf0 scan mismatch: {fx_hex}")
-                    if fx_pop["details"]["leaves_le"] != exp_py["leanxmss_pop_chain_1_leaves_le"]:
+                    if (
+                        not fx_pop.get("valid")
+                        or f"leaves_le={expected_leaves_json}" not in fx_pop.get("summary", "")
+                    ):
                         fail(f"{name}: JS PoP leaves mismatch: {fx_pop}")
 
                     # Malformed & corrupted input rejections
