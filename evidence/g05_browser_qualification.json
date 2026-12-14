@@ -1,6 +1,6 @@
 {
   "schema": "ethereum-pq-conformance.g05_browser_qualification.v1",
-  "executed_at_utc": "2026-12-14T07:47:57.678Z",
+  "executed_at_utc": "2026-12-14T08:03:44.098Z",
   "engines": {
     "chromium": {
       "browser_version": "160.0.8195.19",
@@ -8,8 +8,8 @@
       "page_errors_count": 0,
       "blocked_external_requests_count": 0,
       "wasm_sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
-      "execution_ms": 0.5,
-      "offline_execution_ms": 0.2,
+      "execution_ms": 0.9,
+      "offline_execution_ms": 0.3,
       "js_heap_used_bytes": 10000000,
       "output": {
         "mask": 511,
@@ -40,8 +40,8 @@
       "page_errors_count": 0,
       "blocked_external_requests_count": 0,
       "wasm_sha256": "8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a",
-      "execution_ms": 0,
-      "offline_execution_ms": 1,
+      "execution_ms": 1,
+      "offline_execution_ms": 0,
       "js_heap_used_bytes": null,
       "output": {
         "mask": 511,

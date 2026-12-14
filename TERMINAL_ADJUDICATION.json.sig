@@ -1,7 +1,7 @@
 {
   "algorithm": "Ed25519",
   "target": "TERMINAL_ADJUDICATION.json",
-  "target_sha256": "923e0dbe3091a068f6118e4731f7c3aabbe57032b6e8921516135aee9e052bcb",
+  "target_sha256": "c072dbb05e84c98e6cf7e8c223f4e1f048ed01d1af5da3a16fbd3c0ac89a47f9",
   "public_key_sha256": "f919e742c78abd5d088a9626ca6fb0e4ca149997f9fe984123d058637246750a",
-  "signature_b64": "X3bNQne6CDo5Hr7hWxC9ss5DXx2tY2OvRPkdfCFOUwaOxNfalQ0i2AAct49CI4+3Wr+Q5eKKhSwfvoMfP4XdBw=="
+  "signature_b64": "HcCj22dZxVjH53UmU2uqgcxeRiUNYPCbqxefEIz2y7F6YoI8PSnsOnlpIOOpqrayn4sKee3EEmcvQYBXyL5VDA=="
 }

@@ -59,6 +59,16 @@
       font-size: 0.88rem;
       color: #fde68a;
     }
+    .meta-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .meta-bar h2 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -132,14 +142,30 @@
         <p class="subtitle">Freestanding ZCC WASM32 Execution + Independent Pure-JS Keccak-256 / CREATE2 Fixture Verifier (Zero CDN / Zero Network)</p>
       </div>
       <div class="badges">
+        <span class="badge info">v1.1.0-rc.1</span>
         <span class="badge info">Offline CSP Active</span>
         <span class="badge ok" id="overall-badge">Initializing...</span>
       </div>
     </header>
 
     <div class="notice" id="scope-notice">
-      <strong>Verification Scope Notice:</strong> This page executes the freestanding WebAssembly module (9 compiled C99 checks) and an independent pure-JS Keccak-256 / CREATE2 / EVM scanner for local fixtures entirely offline in your browser. It does <strong>not</strong> connect to wallets/RPCs and does <strong>not</strong> verify repository <code>SHA256SUMS</code> or detached Ed25519 release signatures &mdash; run <code>python3 -O -B verifier/verify_cleanroom.py --require-c-compiler --require-ed25519</code> for full archive integrity and cryptographic provenance.
+      <strong>Independent Research Disclaimer &amp; Verification Scope:</strong> Independent ZKAEDI research resource &mdash; no Ethereum Foundation endorsement, upstream adoption, or independent third-party reproduction is claimed. This browser studio executes freestanding WASM32 computations (9 C99 checks) and pure-JS Keccak-256 / CREATE2 / EVM opcode inspection locally with zero network requests, zero CDN, zero telemetry, zero wallet connection, and zero RPC access. Repository <code>SHA256SUMS</code> and detached Ed25519 release signatures require the offline CLI verifier: <code>python3 -O -B verifier/verify_cleanroom.py --require-c-compiler --require-ed25519</code>.
     </div>
+
+    <section class="meta-bar" id="provenance-panel">
+      <h2>Release &amp; ZCC Compiler Provenance</h2>
+      <div class="kv">
+        <div class="k">Release Target</div><div class="v" id="prov-release">v1.1.0-rc.1 (branch feat/apodeixis-v1.1.0-rc1; prior candidate 8105447884bdd90590782d12f0851911f525d6d3; stable v1.0.0 @ abc7c8059b6c77d50583a41d35fe7fecf3165b24)</div>
+        <div class="k">WASM32 SHA-256</div><div class="v" id="prov-wasm-sha">8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a (13,301 bytes, 0 imports)</div>
+        <div class="k">ZCC Provenance</div><div class="v" id="prov-zcc">zcc v4.0.0-WIN64-NATIVE &bull; rev 3a98693d306f6e83eb480f58ce8f6894ac470c67 &bull; compiler sha256 26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246 &bull; --target=wasm32 -DNO_STDIO_MAIN</div>
+        <div class="k">Source &amp; Releases</div>
+        <div class="v">
+          <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance" rel="noopener noreferrer">Source Repository</a> &middot;
+          <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.0.0" rel="noopener noreferrer">Stable v1.0.0</a> &middot;
+          <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.1.0-rc.1" rel="noopener noreferrer">Prerelease v1.1.0-rc.1</a>
+        </div>
+      </div>
+    </section>
 
     <div class="grid">
       <section class="card">
@@ -442,9 +468,19 @@
           badge.textContent = pass ? "WASM32 Verified (9/9)" : "Verification Mismatch";
 
           lastReceipt = {
-            schema: "ethereum-pq-conformance.browser_receipt.v1",
+            schema: "ethereum-pq-conformance.browser_receipt.v2",
             generated_at_utc: new Date().toISOString(),
             scope_note: "Browser WASM32 + pure-JS fixture receipt only; CLI SHA256SUMS and Ed25519 signature checks are separate.",
+            provenance: {
+              release_version: "v1.1.0-rc.1",
+              branch: "feat/apodeixis-v1.1.0-rc1",
+              stable_baseline_tag: "v1.0.0",
+              stable_baseline_commit: "abc7c8059b6c77d50583a41d35fe7fecf3165b24",
+              zcc_version: "zcc (ZKAEDI Sovereign C99/Rust/WASM32/Win64-PE32+ Compiler) v4.0.0-WIN64-NATIVE",
+              zcc_commit: "3a98693d306f6e83eb480f58ce8f6894ac470c67",
+              zcc_binary_sha256: "26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246",
+              repository_url: "https://github.com/invariantzkaedi/ethereum-pq-conformance"
+            },
             source: sourceLabel,
             wasm_bytes: bytes.length,
             wasm_sha256: wasmSha,

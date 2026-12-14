@@ -6,7 +6,7 @@
   ],
   "lgpl_files_count": 0,
   "unattributed_files_count": 0,
-  "total_inventoried_files": 51,
+  "total_inventoried_files": 57,
   "source_code_and_scripts": [
     {
       "path": ".github/workflows/conformance-ci.yml",
@@ -25,6 +25,16 @@
     },
     {
       "path": "browser/studio.html",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "pages/index.html",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "pages/pages-deploy-staged.yml",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance"
     },
@@ -50,6 +60,16 @@
     },
     {
       "path": "scripts/run_zcc_lane.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "scripts/validate_documented_digests.py",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": "scripts/verify_browser_cleanroom.py",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance"
     },
@@ -286,6 +306,16 @@
     },
     {
       "path": "fixtures/pinned_revisions.json",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "pages/.nojekyll",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
+      "path": "pages/PAGES_STAGING_REVIEW.md",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
     },

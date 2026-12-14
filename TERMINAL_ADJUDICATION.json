@@ -16,15 +16,15 @@
     },
     "PUBLICATION_CANDIDATE": {
       "status": "MET",
-      "basis": "Release candidate sealed on isolated branch feat/apodeixis-v1.1.0-rc1 with 100% SHA256SUMS, Ed25519 signatures, clean MIT+CC0-1.0 SPDX inventory, digest-pinned non-root Dockerfile, and macOS ARM64 CI workflow."
+      "basis": "Release candidate resealed on isolated branch feat/apodeixis-v1.1.0-rc1 with 100% SHA256SUMS, Ed25519 signatures, clean MIT+CC0-1.0 SPDX inventory, digest-pinned non-root Dockerfile, macOS ARM64 CI workflow, 3-engine hosted browser-cleanroom job, and held Pages staging."
     },
     "HOSTED_CI_REPRODUCED": {
-      "status": "PENDING_BRANCH_CI_EXECUTION",
-      "basis": "Evaluated via GitHub Actions workflow on feat/apodeixis-v1.1.0-rc1 across Linux, Windows, macOS ARM64, offline Docker container, and hygiene jobs."
+      "status": "PENDING_CI",
+      "basis": "Evaluated via GitHub Actions workflow on feat/apodeixis-v1.1.0-rc1 across Linux, Windows, macOS ARM64, offline Docker container, hygiene, and 3-engine browser-cleanroom jobs."
     },
     "PUBLIC_RELEASED": {
       "status": "NOT_MET",
-      "basis": "Main branch merge, v1.1.0-rc.1 tag, and public release remain held pending explicit owner authorization."
+      "basis": "Conditional v1.1.0-rc.1 GitHub prerelease awaits 6/6 hosted CI pass; main branch merge and stable v1.1.0 promotion remain held."
     },
     "INDEPENDENTLY_REPRODUCED": {
       "status": "NOT_MET",
