@@ -1,7 +1,7 @@
 {
   "algorithm": "Ed25519",
   "target": "SHA256SUMS",
-  "target_sha256": "5048b3be2169a731c9615de87be3c7a9c90172d3a7e728d9225f76e4da015639",
+  "target_sha256": "0516a17b1a1939a3a9c85f4ec04ca0baeabdf49e4d178a5add93f919ff6abc19",
   "public_key_sha256": "f919e742c78abd5d088a9626ca6fb0e4ca149997f9fe984123d058637246750a",
-  "signature_b64": "cfzYwjqEgWTBcb45YClltrQejkjT7sPdwpTcw0hnrMrX1Ngxg1Gzjslprhq5wx7S4b3C18QCC/2mQ2ofymSOAQ=="
+  "signature_b64": "ljvQVSb+o6aUOQIq74LEilv0V7cvFeJQius9/V29leOjDfR4PLRuXzbyl4aSEKdhveEnjhd+uxhS9z/C54xxCQ=="
 }

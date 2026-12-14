@@ -105,7 +105,23 @@
     }
     button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
     button:hover, label.file-btn:hover { filter: brightness(1.12); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--panel-2); color: var(--text);
+      padding: 8px 12px; border: 2px solid var(--accent); border-radius: 6px; z-index: 100;
+    }
+    .skip-link:focus { left: 12px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
     input[type="file"] { display: none; }
+    @media (max-width: 640px) {
+      body { padding: 14px; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .kv { grid-template-columns: 1fr; gap: 3px; }
+      .kv .k { margin-top: 6px; font-size: 0.78rem; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .controls button { width: 100%; text-align: center; }
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; }
@@ -135,6 +151,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to verification results</a>
   <div class="wrap">
     <header>
       <div>
@@ -142,41 +159,44 @@
         <p class="subtitle">Freestanding ZCC WASM32 Execution + Independent Pure-JS Keccak-256 / CREATE2 Fixture Verifier (Zero CDN / Zero Network)</p>
       </div>
       <div class="badges">
-        <span class="badge info">v1.1.0-rc.1</span>
+        <span class="badge info">v1.1.0-rc.2</span>
         <span class="badge info">Offline CSP Active</span>
-        <span class="badge ok" id="overall-badge">Initializing...</span>
+        <span class="badge ok" id="overall-badge" aria-live="polite">Initializing...</span>
       </div>
     </header>
 
-    <div class="notice" id="scope-notice">
+    <div class="notice" id="scope-notice" role="region" aria-label="Independent research disclaimer">
       <strong>Independent Research Disclaimer &amp; Verification Scope:</strong> Independent ZKAEDI research resource &mdash; no Ethereum Foundation endorsement, upstream adoption, or independent third-party reproduction is claimed. This browser studio executes freestanding WASM32 computations (9 C99 checks) and pure-JS Keccak-256 / CREATE2 / EVM opcode inspection locally with zero network requests, zero CDN, zero telemetry, zero wallet connection, and zero RPC access. Repository <code>SHA256SUMS</code> and detached Ed25519 release signatures require the offline CLI verifier: <code>python3 -O -B verifier/verify_cleanroom.py --require-c-compiler --require-ed25519</code>.
     </div>
 
-    <section class="meta-bar" id="provenance-panel">
-      <h2>Release &amp; ZCC Compiler Provenance</h2>
+    <main id="main-content">
+    <section class="meta-bar" id="provenance-panel" aria-labelledby="prov-heading">
+      <h2 id="prov-heading">Release &amp; ZCC Compiler Provenance</h2>
       <div class="kv">
-        <div class="k">Release Target</div><div class="v" id="prov-release">v1.1.0-rc.1 (branch feat/apodeixis-v1.1.0-rc1; prior candidate 8105447884bdd90590782d12f0851911f525d6d3; stable v1.0.0 @ abc7c8059b6c77d50583a41d35fe7fecf3165b24)</div>
+        <div class="k">Release Target</div><div class="v" id="prov-release">v1.1.0-rc.2 (branch feat/apodeixis-v1.1.0-rc2; prior prerelease v1.1.0-rc.1 @ 8e71239ab6e04edda5683587f323b5de18645fb2; stable v1.0.0 @ abc7c8059b6c77d50583a41d35fe7fecf3165b24)</div>
         <div class="k">WASM32 SHA-256</div><div class="v" id="prov-wasm-sha">8b2c5e34fcb84ca5e29acab86becedc17f16e16407dbce85dc510266ae44f87a (13,301 bytes, 0 imports)</div>
         <div class="k">ZCC Provenance</div><div class="v" id="prov-zcc">zcc v4.0.0-WIN64-NATIVE &bull; rev 3a98693d306f6e83eb480f58ce8f6894ac470c67 &bull; compiler sha256 26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246 &bull; --target=wasm32 -DNO_STDIO_MAIN</div>
         <div class="k">Source &amp; Releases</div>
         <div class="v">
           <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance" rel="noopener noreferrer">Source Repository</a> &middot;
           <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.0.0" rel="noopener noreferrer">Stable v1.0.0</a> &middot;
-          <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.1.0-rc.1" rel="noopener noreferrer">Prerelease v1.1.0-rc.1</a>
+          <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.1.0-rc.2" rel="noopener noreferrer">Prerelease v1.1.0-rc.2</a> &middot;
+          <a href="https://github.com/invariantzkaedi/ethereum-pq-conformance/blob/v1.1.0-rc.2/REPRODUCIBILITY.md" rel="noopener noreferrer">Reproduction Guide</a>
         </div>
       </div>
     </section>
 
     <div class="grid">
-      <section class="card">
-        <h2>
+      <section class="card" aria-labelledby="wasm-card-heading">
+        <h2 id="wasm-card-heading">
           <span>1. WASM32 Execution Summary</span>
-          <span class="pill pass" id="wasm-status-pill">PENDING</span>
+          <span class="pill pass" id="wasm-status-pill" aria-live="polite">PENDING</span>
         </h2>
         <div class="controls">
-          <button class="primary" id="run-wasm-btn">Re-run Bundled WASM32</button>
-          <label class="file-btn">Load Custom .wasm (&le;512 KiB)<input type="file" id="wasm-file-input" accept=".wasm" /></label>
-          <button id="export-receipt-btn">Export JSON Receipt</button>
+          <button type="button" class="primary" id="run-wasm-btn">Re-run Bundled WASM32</button>
+          <button type="button" id="load-wasm-btn">Load Custom .wasm (&le;512 KiB)</button>
+          <input type="file" id="wasm-file-input" accept=".wasm" tabindex="-1" aria-hidden="true" />
+          <button type="button" id="export-receipt-btn">Export JSON Receipt</button>
         </div>
         <div class="kv">
           <div class="k">WASM SHA-256</div><div class="v" id="out-wasm-sha">-</div>
@@ -190,19 +210,20 @@
           <div class="k">Execution Time</div><div class="v" id="out-exec-ms">-</div>
           <div class="k">JS Heap Used</div><div class="v" id="out-heap">-</div>
         </div>
-        <div class="err-box" id="wasm-error-box"></div>
+        <div class="err-box" id="wasm-error-box" role="alert"></div>
       </section>
 
-      <section class="card">
-        <h2>
+      <section class="card" aria-labelledby="fixture-card-heading">
+        <h2 id="fixture-card-heading">
           <span>2. Bounded Local Fixture Import (&le;1 MiB)</span>
-          <span class="pill" id="fixture-status-pill">IDLE</span>
+          <span class="pill" id="fixture-status-pill" aria-live="polite">IDLE</span>
         </h2>
         <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">
           Inspect local <code>*_factory_deploy.json</code>, <code>leanxmss_pop_chain_1.json</code>, <code>*.bin</code>, or <code>*.hex</code> files offline via independent pure-JS Keccak-256 + CREATE2 + EVM opcode scan.
         </p>
         <div class="controls">
-          <label class="file-btn">Import Local Fixture<input type="file" id="fixture-file-input" accept=".json,.bin,.hex" /></label>
+          <button type="button" id="load-fixture-btn">Import Local Fixture</button>
+          <input type="file" id="fixture-file-input" accept=".json,.bin,.hex" tabindex="-1" aria-hidden="true" />
         </div>
         <div class="kv" id="fixture-kv">
           <div class="k">Filename</div><div class="v" id="fx-name">-</div>
@@ -211,24 +232,27 @@
           <div class="k">SHA-256</div><div class="v" id="fx-sha">-</div>
           <div class="k">Result Summary</div><div class="v" id="fx-summary">-</div>
         </div>
-        <div class="err-box" id="fixture-error-box"></div>
+        <div class="err-box" id="fixture-error-box" role="alert"></div>
       </section>
     </div>
 
-    <section class="card" style="margin-bottom:20px;">
-      <h2><span>3. Individual C99/WASM32 Conformance Bitmask Checks (9 / 9)</span></h2>
-      <table>
-        <thead>
-          <tr><th>Bit</th><th>Mask</th><th>Invariant Checked Inside WASM32 Linear Memory</th><th>Status</th></tr>
-        </thead>
-        <tbody id="checks-tbody"></tbody>
-      </table>
+    <section class="card" style="margin-bottom:20px;" aria-labelledby="checks-heading">
+      <h2 id="checks-heading"><span>3. Individual C99/WASM32 Conformance Bitmask Checks (9 / 9)</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Bit</th><th scope="col">Mask</th><th scope="col">Invariant Checked Inside WASM32 Linear Memory</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="checks-tbody"></tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="card">
-      <h2><span>4. Exportable Machine-Readable Receipt</span></h2>
-      <pre id="receipt-preview"></pre>
+    <section class="card" aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading"><span>4. Exportable Machine-Readable Receipt</span></h2>
+      <pre id="receipt-preview" tabindex="0" aria-label="JSON verification receipt"></pre>
     </section>
+    </main>
   </div>
 
   <script>
@@ -468,18 +492,23 @@
           badge.textContent = pass ? "WASM32 Verified (9/9)" : "Verification Mismatch";
 
           lastReceipt = {
-            schema: "ethereum-pq-conformance.browser_receipt.v2",
+            schema: "ethereum-pq-conformance.browser_receipt.v3",
             generated_at_utc: new Date().toISOString(),
             scope_note: "Browser WASM32 + pure-JS fixture receipt only; CLI SHA256SUMS and Ed25519 signature checks are separate.",
             provenance: {
-              release_version: "v1.1.0-rc.1",
-              branch: "feat/apodeixis-v1.1.0-rc1",
+              release_version: "v1.1.0-rc.2",
+              branch: "feat/apodeixis-v1.1.0-rc2",
+              prior_prerelease_tag: "v1.1.0-rc.1",
+              prior_prerelease_commit: "8e71239ab6e04edda5683587f323b5de18645fb2",
               stable_baseline_tag: "v1.0.0",
               stable_baseline_commit: "abc7c8059b6c77d50583a41d35fe7fecf3165b24",
               zcc_version: "zcc (ZKAEDI Sovereign C99/Rust/WASM32/Win64-PE32+ Compiler) v4.0.0-WIN64-NATIVE",
               zcc_commit: "3a98693d306f6e83eb480f58ce8f6894ac470c67",
               zcc_binary_sha256: "26ce516c703b6734b0d0e762c9f29f3fc338806be85a80ffa85460b5e1a45246",
-              repository_url: "https://github.com/invariantzkaedi/ethereum-pq-conformance"
+              repository_url: "https://github.com/invariantzkaedi/ethereum-pq-conformance",
+              release_url: "https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.1.0-rc.2",
+              reproducibility_url: "https://github.com/invariantzkaedi/ethereum-pq-conformance/blob/v1.1.0-rc.2/REPRODUCIBILITY.md",
+              stable_release_url: "https://github.com/invariantzkaedi/ethereum-pq-conformance/releases/tag/v1.0.0"
             },
             source: sourceLabel,
             wasm_bytes: bytes.length,
@@ -528,6 +557,7 @@
           const fileSha = await sha256Hex(u8);
           let kind = "unknown";
           let summary = "";
+          let details = null;
 
           if (filename.toLowerCase().endsWith(".json")) {
             const txt = new TextDecoder("utf-8", { fatal: true }).decode(u8);
@@ -548,6 +578,14 @@
               pre.set(initHash, 53);
               const derivedAddr = toHex(keccak256(pre).slice(12), true);
               const leaf0 = scanLeaf0Guard(initBytes.slice(10));
+              details = {
+                derived_address: derivedAddr,
+                factory: toHex(factoryBytes, true),
+                salt: toHex(saltBytes, true),
+                initcode_bytes: initBytes.length,
+                initcode_keccak256: toHex(initHash, true),
+                leaf0_guard: leaf0
+              };
               summary = `CREATE2=${derivedAddr}, initcode=${initBytes.length}B, leaf0_guard=${leaf0}`;
             } else if (obj && Array.isArray(obj.proofs)) {
               kind = "leanxmss_pop_json";
@@ -556,6 +594,10 @@
                 const val = (b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)) >>> 0;
                 return "0x" + val.toString(16);
               });
+              details = {
+                proofs_count: leaves.length,
+                leaves_le: leaves
+              };
               summary = `proofs=${leaves.length}, leaves_le=${JSON.stringify(leaves)}`;
             } else {
               throw new Error("Unrecognized JSON fixture schema (expected factory/salt/initcode or proofs)");
@@ -565,15 +607,27 @@
             const code = fromHex(txt);
             kind = "evm_bytecode_hex";
             const rawSha = await sha256Hex(code);
-            summary = `decoded=${code.length}B, raw_sha256=${rawSha}, leaf0_guard=${scanLeaf0Guard(code)}`;
+            const leaf0 = scanLeaf0Guard(code);
+            details = {
+              decoded_bytes: code.length,
+              raw_sha256: rawSha,
+              leaf0_guard: leaf0
+            };
+            summary = `decoded=${code.length}B, raw_sha256=${rawSha}, leaf0_guard=${leaf0}`;
           } else if (filename.toLowerCase().endsWith(".bin")) {
             kind = "evm_bytecode_bin";
-            summary = `runtime=${u8.length}B, leaf0_guard=${scanLeaf0Guard(u8)}`;
+            const leaf0 = scanLeaf0Guard(u8);
+            details = {
+              runtime_bytes: u8.length,
+              raw_sha256: fileSha,
+              leaf0_guard: leaf0
+            };
+            summary = `runtime=${u8.length}B, leaf0_guard=${leaf0}`;
           } else {
             throw new Error("Unsupported extension (expected .json, .hex, or .bin)");
           }
 
-          lastFixtureResult = { filename, kind, bytes: u8.length, sha256: fileSha, summary, valid: true };
+          lastFixtureResult = { filename, kind, bytes: u8.length, sha256: fileSha, details, summary, valid: true };
           document.getElementById("fx-name").textContent = filename;
           document.getElementById("fx-kind").textContent = kind;
           document.getElementById("fx-bytes").textContent = String(u8.length);
@@ -605,6 +659,14 @@
 
       document.getElementById("run-wasm-btn").addEventListener("click", () => {
         runBundled().catch(() => {});
+      });
+
+      document.getElementById("load-wasm-btn").addEventListener("click", () => {
+        document.getElementById("wasm-file-input").click();
+      });
+
+      document.getElementById("load-fixture-btn").addEventListener("click", () => {
+        document.getElementById("fixture-file-input").click();
       });
 
       document.getElementById("wasm-file-input").addEventListener("change", async (ev) => {

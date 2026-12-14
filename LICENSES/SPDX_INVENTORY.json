@@ -6,10 +6,15 @@
   ],
   "lgpl_files_count": 0,
   "unattributed_files_count": 0,
-  "total_inventoried_files": 57,
+  "total_inventoried_files": 58,
   "source_code_and_scripts": [
     {
       "path": ".github/workflows/conformance-ci.yml",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance"
+    },
+    {
+      "path": ".github/workflows/pages-deploy.yml",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance"
     },
@@ -29,12 +34,7 @@
       "origin": "invariantzkaedi/ethereum-pq-conformance"
     },
     {
-      "path": "pages/index.html",
-      "spdx_license": "MIT",
-      "origin": "invariantzkaedi/ethereum-pq-conformance"
-    },
-    {
-      "path": "pages/pages-deploy-staged.yml",
+      "path": "pages/public/index.html",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance"
     },
@@ -245,6 +245,11 @@
       "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
     },
     {
+      "path": "RELEASE_NOTES_v1.1.0-rc.2.md",
+      "spdx_license": "MIT",
+      "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
+    },
+    {
       "path": "REPRODUCIBILITY.md",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
@@ -310,12 +315,12 @@
       "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
     },
     {
-      "path": "pages/.nojekyll",
+      "path": "pages/PAGES_STAGING_REVIEW.md",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
     },
     {
-      "path": "pages/PAGES_STAGING_REVIEW.md",
+      "path": "pages/public/.nojekyll",
       "spdx_license": "MIT",
       "origin": "invariantzkaedi/ethereum-pq-conformance (generated evidence / documentation)"
     },

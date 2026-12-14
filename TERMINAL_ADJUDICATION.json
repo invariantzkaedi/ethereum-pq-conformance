@@ -2,29 +2,31 @@
   "schema": "ethereum-pq-conformance.terminal_adjudication.v2",
   "campaign": "ZKAEDI APODEIXIS OMEGA",
   "repository": "invariantzkaedi/ethereum-pq-conformance",
-  "branch": "feat/apodeixis-v1.1.0-rc1",
-  "release_version": "v1.1.0-rc.1",
+  "branch": "feat/apodeixis-v1.1.0-rc2",
+  "release_version": "v1.1.0-rc.2",
   "baseline_preserved": {
     "tag": "v1.0.0",
-    "commit": "abc7c8059b6c77d50583a41d35fe7fecf3165b24"
+    "commit": "abc7c8059b6c77d50583a41d35fe7fecf3165b24",
+    "prior_prerelease_tag": "v1.1.0-rc.1",
+    "prior_prerelease_commit": "8e71239ab6e04edda5683587f323b5de18645fb2"
   },
   "terminal_classification": "PUBLICATION_CANDIDATE",
   "classification_ladder": {
     "LOCAL_QUALIFIED": {
       "status": "MET",
-      "basis": "Verified across stdlib Python, WSL2 GCC 15.2.0 & Clang 21.1.8, ZCC Win64 & WASM32 (0 imports), Foundry cast 1.9.0 oracle, Chromium/Firefox/WebKit offline browser runs, and G09 negative controls."
+      "basis": "Verified across stdlib Python, WSL2 GCC 15.2.0 & Clang 21.1.8, ZCC Win64 & WASM32 (0 imports), Foundry cast 1.9.0 oracle, Chromium/Firefox/WebKit structured details offline browser runs, and expanded G09 negative controls."
     },
     "PUBLICATION_CANDIDATE": {
       "status": "MET",
-      "basis": "Release candidate resealed on isolated branch feat/apodeixis-v1.1.0-rc1 with 100% SHA256SUMS, Ed25519 signatures, clean MIT+CC0-1.0 SPDX inventory, digest-pinned non-root Dockerfile, macOS ARM64 CI workflow, 3-engine hosted browser-cleanroom job, and held Pages staging."
+      "basis": "Release candidate sealed on isolated branch feat/apodeixis-v1.1.0-rc2 with 100% SHA256SUMS, Ed25519 signatures, clean MIT+CC0-1.0 SPDX inventory, digest-pinned non-root Dockerfile, macOS ARM64 CI workflow, 3-engine hosted browser-cleanroom job, and isolated pages/public/ deployment workflow."
     },
     "HOSTED_CI_REPRODUCED": {
       "status": "PENDING_CI",
-      "basis": "Evaluated via GitHub Actions workflow on feat/apodeixis-v1.1.0-rc1 across Linux, Windows, macOS ARM64, offline Docker container, hygiene, and 3-engine browser-cleanroom jobs."
+      "basis": "Evaluated via GitHub Actions workflow on feat/apodeixis-v1.1.0-rc2 across Linux, Windows, macOS ARM64, offline Docker container, hygiene, and 3-engine browser-cleanroom jobs."
     },
     "PUBLIC_RELEASED": {
       "status": "NOT_MET",
-      "basis": "Conditional v1.1.0-rc.1 GitHub prerelease awaits 6/6 hosted CI pass; main branch merge and stable v1.1.0 promotion remain held."
+      "basis": "Conditional v1.1.0-rc.2 GitHub prerelease and public Pages deployment await 6/6 hosted CI pass; main branch merge and stable v1.1.0 promotion remain held."
     },
     "INDEPENDENTLY_REPRODUCED": {
       "status": "NOT_MET",

@@ -2,17 +2,19 @@
 """Hosted 3-Engine Browser Cleanroom Qualification Runner (Chromium, Firefox, WebKit).
 
 Verifies:
-  1. Static parity: base64-embedded WASM in BOTH browser/studio.html and pages/index.html
-     decodes byte-for-byte identical to browser/eip8483_conformance.wasm.
-  2. Live execution across Chromium, Firefox, and WebKit via Playwright:
-     - Genuine embedded ZCC WASM32 instantiation (0 imports) and execution
-     - All 9 individual bitmask checks == true, mask == 511, matching suite_digest
-     - Strict offline execution (context.set_offline(True)) with external requests blocked
-     - Independent pure-JS Keccak-256 / CREATE2 / EVM leaf-0 comparison on real pinned fixtures
-     - Malformed/corrupted rejections (truncated WASM, invalid JSON, unrecognized JSON schema, >1 MiB fixture)
-     - Receipt schema validation + downloadable receipt event check
+  1. Strict Pages isolation: `pages/public/` exists (non-symlink), contains strictly
+     `index.html` and `.nojekyll` (0-byte), with zero symlinks or subdirectories.
+  2. Static parity: `pages/public/index.html` is byte-identical to `browser/studio.html`,
+     and base64-embedded WASM inside both decodes byte-identical to
+     `browser/eip8483_conformance.wasm`.
+  3. Live execution across Chromium, Firefox, and WebKit via Playwright:
+     - Genuine embedded ZCC WASM32 instantiation (0 imports) and execution (mask == 511)
+     - Strict offline execution (`context.set_offline(True)`) with external requests blocked
+     - Independent pure-JS Keccak-256 / CREATE2 / EVM / PoP checks via typed `details` objects
+     - Malformed/corrupted rejections (truncated WASM, invalid JSON, bad schema, >1 MiB fixture)
+     - Receipt schema validation (`browser_receipt.v3`) + downloadable receipt event check
+     - Desktop (1280x900) and Mobile (390x844) layout zero horizontal overflow check
      - Zero unexpected console or page errors
-     - Exact browser versions & execution timings logged
 
 Zero `assert` statements for `python -O -B`.
 """
@@ -22,6 +24,7 @@ import functools
 import hashlib
 import http.server
 import json
+import os
 import re
 import socketserver
 import threading
@@ -35,16 +38,49 @@ def fail(msg: str) -> None:
     raise RuntimeError(f"BROWSER_CLEANROOM_FAIL: {msg}")
 
 
-def verify_static_embedded_wasm() -> dict:
-    wasm_path = ROOT_DIR / "browser" / "eip8483_conformance.wasm"
+def verify_pages_public_isolation(root: Path = ROOT_DIR) -> dict:
+    pub_dir = root / "pages" / "public"
+    if not pub_dir.exists() or pub_dir.is_symlink() or not pub_dir.is_dir():
+        fail("pages/public directory missing or invalid (must be a regular directory)")
+
+    entries = sorted(p.name for p in pub_dir.iterdir())
+    for p in pub_dir.iterdir():
+        if p.is_symlink():
+            fail(f"Forbidden symlink inside pages/public: {p.name}")
+        if p.is_dir():
+            fail(f"Forbidden subdirectory inside pages/public: {p.name}")
+
+    expected_entries = [".nojekyll", "index.html"]
+    if entries != expected_entries:
+        fail(f"pages/public contents must be strictly {expected_entries}, found {entries}")
+
+    nj = pub_dir / ".nojekyll"
+    if nj.stat().st_size != 0:
+        fail(f"pages/public/.nojekyll must be 0 bytes, got {nj.stat().st_size}")
+
+    studio_bytes = (root / "browser" / "studio.html").read_bytes()
+    pub_bytes = (pub_dir / "index.html").read_bytes()
+    if studio_bytes != pub_bytes:
+        fail("pages/public/index.html is not byte-identical to browser/studio.html")
+
+    return {
+        "isolated_dir": "pages/public",
+        "entries": entries,
+        "studio_and_public_identical": True,
+    }
+
+
+def verify_static_embedded_wasm(root: Path = ROOT_DIR) -> dict:
+    isolation = verify_pages_public_isolation(root)
+    wasm_path = root / "browser" / "eip8483_conformance.wasm"
     if not wasm_path.is_file():
         fail("Missing browser/eip8483_conformance.wasm")
     wasm_bytes = wasm_path.read_bytes()
     wasm_sha = hashlib.sha256(wasm_bytes).hexdigest()
 
     pages_info = {}
-    for rel in ("browser/studio.html", "pages/index.html"):
-        hp = ROOT_DIR / rel
+    for rel in ("browser/studio.html", "pages/public/index.html"):
+        hp = root / rel
         if not hp.is_file():
             fail(f"Missing {rel}")
         text = hp.read_text(encoding="utf-8")
@@ -57,7 +93,7 @@ def verify_static_embedded_wasm() -> dict:
         m_sha = re.search(r'const\s+PINNED_WASM_SHA256\s*=\s*"([0-9a-f]{64})"', text)
         if not m_sha or m_sha.group(1) != wasm_sha:
             fail(f"PINNED_WASM_SHA256 mismatch inside {rel}")
-        if 'default-src \'none\'' not in text or 'connect-src \'none\'' not in text:
+        if "default-src 'none'" not in text or "connect-src 'none'" not in text:
             fail(f"Strict offline CSP missing inside {rel}")
         pages_info[rel] = {
             "html_bytes": hp.stat().st_size,
@@ -65,7 +101,35 @@ def verify_static_embedded_wasm() -> dict:
             "embedded_wasm_bytes": len(decoded),
             "embedded_wasm_sha256": hashlib.sha256(decoded).hexdigest(),
         }
-    return {"wasm_bytes": len(wasm_bytes), "wasm_sha256": wasm_sha, "pages_verified": pages_info}
+    return {
+        "isolation": isolation,
+        "wasm_bytes": len(wasm_bytes),
+        "wasm_sha256": wasm_sha,
+        "pages_verified": pages_info,
+    }
+
+
+def validate_fixture_result(fx: object, expected_kind: str, expected_details: dict) -> None:
+    if not isinstance(fx, dict):
+        fail(f"Fixture result must be an object, got {type(fx).__name__}")
+    if fx.get("valid") is not True:
+        fail(f"Fixture result valid != True: {fx}")
+    if fx.get("kind") != expected_kind:
+        fail(f"Fixture kind mismatch: {fx.get('kind')} != {expected_kind}")
+    summary = fx.get("summary")
+    if not isinstance(summary, str) or not summary.strip():
+        fail(f"Fixture summary must remain a non-empty string: {fx}")
+    details = fx.get("details")
+    if not isinstance(details, dict):
+        fail(f"Fixture result missing structured 'details' dict: {fx}")
+    for key, exp_val in expected_details.items():
+        if key not in details:
+            fail(f"Fixture details missing required field '{key}': {details}")
+        act_val = details[key]
+        if type(act_val) is not type(exp_val):
+            fail(f"Fixture details['{key}'] type mismatch: {type(act_val).__name__} != {type(exp_val).__name__}")
+        if act_val != exp_val:
+            fail(f"Fixture details['{key}'] value mismatch: {act_val!r} != {exp_val!r}")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -83,7 +147,7 @@ def validate_receipt_schema(receipt: dict, expected_c99: dict, wasm_sha: str) ->
     missing = req_top - set(receipt.keys())
     if missing:
         fail(f"Receipt missing keys: {sorted(missing)}")
-    if receipt["schema"] != "ethereum-pq-conformance.browser_receipt.v2":
+    if receipt["schema"] != "ethereum-pq-conformance.browser_receipt.v3":
         fail(f"Unexpected receipt schema: {receipt['schema']}")
     if receipt["wasm_sha256"] != wasm_sha or not receipt["matches_pinned_wasm_sha256"]:
         fail("Receipt WASM SHA-256 mismatch")
@@ -95,8 +159,11 @@ def validate_receipt_schema(receipt: dict, expected_c99: dict, wasm_sha: str) ->
     if len(bits) != 9 or not all(b.get("pass") is True for b in bits):
         fail(f"Expected 9/9 bit checks passing, got {bits}")
     prov = receipt["provenance"]
-    if prov.get("release_version") != "v1.1.0-rc.1" or not prov.get("zcc_commit"):
+    if prov.get("release_version") != "v1.1.0-rc.2" or not prov.get("zcc_commit"):
         fail(f"Missing release/ZCC provenance in receipt: {prov}")
+    lfi = receipt["local_fixture_inspection"]
+    if not isinstance(lfi, dict) or not isinstance(lfi.get("details"), dict):
+        fail(f"Receipt local_fixture_inspection must contain structured details: {lfi}")
 
 
 def run_browsers() -> dict:
@@ -111,6 +178,7 @@ def run_browsers() -> dict:
     bld_fx = (ROOT_DIR / "fixtures" / "builder_pq_registration_factory_deploy.json").read_text(encoding="utf-8")
     hex_fx = (ROOT_DIR / "fixtures" / "sys_asm_60_validator_main.hex").read_text(encoding="utf-8")
     pop_fx = (ROOT_DIR / "fixtures" / "leanxmss_pop_chain_1.json").read_text(encoding="utf-8")
+    bin_fx = list((ROOT_DIR / "fixtures" / "validator_pq_registration_request.bin").read_bytes())
     trunc_wasm = list((ROOT_DIR / "browser" / "eip8483_conformance.wasm").read_bytes()[:64])
 
     handler = functools.partial(QuietHandler, directory=str(ROOT_DIR))
@@ -148,42 +216,51 @@ def run_browsers() -> dict:
                     page.wait_for_function("() => window.__APODEIXIS_STUDIO__ && window.__APODEIXIS_STUDIO__.getLastReceipt() !== null")
                     load_ms = round((time.perf_counter() - t_nav) * 1000.0, 2)
 
+                    desk_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
+                    if desk_overflow:
+                        fail(f"{name}: horizontal overflow at desktop viewport 1280x900")
+
+                    page.set_viewport_size({"width": 390, "height": 844})
+                    mob_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
+                    if mob_overflow:
+                        fail(f"{name}: horizontal overflow at mobile viewport 390x844")
+                    page.set_viewport_size({"width": 1280, "height": 900})
+
                     # Offline execution
                     context.set_offline(True)
                     offline_receipt = page.evaluate("async () => await window.__APODEIXIS_STUDIO__.runBundled()")
                     if offline_receipt["output"] != exp_c99:
                         fail(f"{name}: offline WASM output mismatch")
 
-                    # Independent pure-JS Keccak-256 / CREATE2 / EVM / PoP checks on 4 fixtures
+                    # Independent pure-JS Keccak-256 / CREATE2 / EVM / PoP checks via structured `details`
                     fx_val = page.evaluate("async (t) => await window.__APODEIXIS_STUDIO__.inspectFixtureText(t, 'validator_pq_registration_factory_deploy.json')", val_fx)
                     fx_bld = page.evaluate("async (t) => await window.__APODEIXIS_STUDIO__.inspectFixtureText(t, 'builder_pq_registration_factory_deploy.json')", bld_fx)
                     fx_hex = page.evaluate("async (t) => await window.__APODEIXIS_STUDIO__.inspectFixtureText(t, 'sys_asm_60_validator_main.hex')", hex_fx)
                     fx_pop = page.evaluate("async (t) => await window.__APODEIXIS_STUDIO__.inspectFixtureText(t, 'leanxmss_pop_chain_1.json')", pop_fx)
+                    fx_bin = page.evaluate("async (b) => await window.__APODEIXIS_STUDIO__.inspectFixtureBytes(new Uint8Array(b), 'validator_pq_registration_request.bin')", bin_fx)
 
-                    expected_leaves_json = json.dumps(exp_py["leanxmss_pop_chain_1_leaves_le"], separators=(",", ":"))
-                    if (
-                        not fx_val.get("valid")
-                        or f"CREATE2={exp_py['validator_addr']}" not in fx_val.get("summary", "")
-                        or "leaf0_guard=false" not in fx_val.get("summary", "")
-                    ):
-                        fail(f"{name}: JS CREATE2 validator mismatch: {fx_val}")
-                    if (
-                        not fx_bld.get("valid")
-                        or f"CREATE2={exp_py['builder_addr']}" not in fx_bld.get("summary", "")
-                        or "leaf0_guard=false" not in fx_bld.get("summary", "")
-                    ):
-                        fail(f"{name}: JS CREATE2 builder mismatch: {fx_bld}")
-                    if (
-                        not fx_hex.get("valid")
-                        or f"raw_sha256={exp_py['sys_asm_60_devnet0_sha256']['validator']}" not in fx_hex.get("summary", "")
-                        or "leaf0_guard=true" not in fx_hex.get("summary", "")
-                    ):
-                        fail(f"{name}: JS hex/leaf0 scan mismatch: {fx_hex}")
-                    if (
-                        not fx_pop.get("valid")
-                        or f"leaves_le={expected_leaves_json}" not in fx_pop.get("summary", "")
-                    ):
-                        fail(f"{name}: JS PoP leaves mismatch: {fx_pop}")
+                    validate_fixture_result(fx_val, "eip7997_factory_deploy_json", {
+                        "derived_address": exp_py["validator_addr"],
+                        "initcode_bytes": 1099,
+                        "leaf0_guard": False,
+                    })
+                    validate_fixture_result(fx_bld, "eip7997_factory_deploy_json", {
+                        "derived_address": exp_py["builder_addr"],
+                        "leaf0_guard": False,
+                    })
+                    validate_fixture_result(fx_hex, "evm_bytecode_hex", {
+                        "raw_sha256": exp_py["sys_asm_60_devnet0_sha256"]["validator"],
+                        "leaf0_guard": True,
+                    })
+                    validate_fixture_result(fx_pop, "leanxmss_pop_json", {
+                        "proofs_count": 5,
+                        "leaves_le": exp_py["leanxmss_pop_chain_1_leaves_le"],
+                    })
+                    validate_fixture_result(fx_bin, "evm_bytecode_bin", {
+                        "runtime_bytes": len(bin_fx),
+                        "raw_sha256": exp_py["eels_4183_sha256"]["validator_bin"],
+                        "leaf0_guard": False,
+                    })
 
                     # Malformed & corrupted input rejections
                     mal = page.evaluate(
@@ -215,16 +292,16 @@ def run_browsers() -> dict:
                     if dl.suggested_filename != "eip8483-browser-receipt.json":
                         fail(f"{name}: unexpected download filename {dl.suggested_filename}")
 
-                    # Verify staged Pages index.html identically offline
+                    # Verify isolated pages/public/index.html identically
                     context.set_offline(False)
                     page_pg = context.new_page()
                     page_pg.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
                     page_pg.on("pageerror", lambda err: page_errors.append(str(err)))
-                    page_pg.goto(f"http://127.0.0.1:{port}/pages/index.html", wait_until="domcontentloaded")
+                    page_pg.goto(f"http://127.0.0.1:{port}/pages/public/index.html", wait_until="domcontentloaded")
                     page_pg.wait_for_function("() => window.__APODEIXIS_STUDIO__ && window.__APODEIXIS_STUDIO__.getLastReceipt() !== null")
                     pages_receipt = page_pg.evaluate("() => window.__APODEIXIS_STUDIO__.getLastReceipt()")
                     if pages_receipt["output"] != exp_c99 or pages_receipt["wasm_sha256"] != static_info["wasm_sha256"]:
-                        fail(f"{name}: pages/index.html receipt mismatch")
+                        fail(f"{name}: pages/public/index.html receipt mismatch")
 
                     if console_errors or page_errors or blocked_external:
                         fail(f"{name}: errors detected console={console_errors} page={page_errors} ext={blocked_external}")
@@ -235,11 +312,13 @@ def run_browsers() -> dict:
                         "wasm_exec_ms": final_receipt["execution_ms"],
                         "offline_wasm_exec_ms": offline_receipt["execution_ms"],
                         "js_heap_used_bytes": final_receipt["js_heap_used_bytes"],
+                        "desktop_overflow": desk_overflow,
+                        "mobile_overflow": mob_overflow,
                         "output": final_receipt["output"],
-                        "pure_js_checks_matched": 4,
+                        "pure_js_structured_checks_matched": 5,
                         "malformed_rejections": mal,
                         "download_verified": dl.suggested_filename,
-                        "pages_index_verified": True,
+                        "pages_public_index_verified": True,
                         "console_errors": 0,
                         "page_errors": 0,
                         "blocked_external_requests": 0,

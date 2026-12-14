@@ -19,4 +19,4 @@ NOTICE text eol=lf
 SHA256SUMS -text
 *.sig -text
 *.pem -text
-pages/.nojekyll -text
+pages/public/.nojekyll -text

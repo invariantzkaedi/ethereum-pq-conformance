@@ -174,9 +174,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run repository release hygiene scan
+      - name: Run repository release hygiene scan, Pages isolation check & negative controls
         run: |
           python3 -O -B scripts/audit_release_hygiene.py
+          python3 -O -B scripts/verify_browser_cleanroom.py --verify-static-only
+          python3 -O -B tests/test_apodeixis_negative_controls.py
 
   browser-cleanroom:
     name: Hosted Browser Qualification (Chromium + Firefox + WebKit, Offline)
